@@ -40,7 +40,7 @@ class AdminViewModelsTest {
 
     @Test
     fun adminAuthViewModel_validatesAndSetsTokenOnLogin() = runTest {
-        val ds = FakeRemoteDataSource(devAdminEmail = "admin@kahaa.test", devAdminPassword = "pass")
+        val ds = FakeRemoteDataSource(devAdminEmail = "admin@kahaa.test", devAdminPassword = "123")
         val authRepo = AuthRepositoryImpl(ds)
         var capturedToken: String? = null
         val vm = AdminAuthViewModel(authRepo) { capturedToken = it }
