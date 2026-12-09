@@ -1,7 +1,19 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+val localProps = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+
+fun localProp(key: String, default: String = ""): String =
+    localProps.getProperty(key, default).replace("\"", "\\\"")
 
 android {
     namespace = "com.example.kahaa"
@@ -17,6 +29,11 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "KAHAA_API_BASE_URL", "\"${localProp("kahaa.api.baseUrl", "https://api.kahaa.example.com/")}\"")
+        buildConfigField("boolean", "KAHAA_USE_REMOTE_API", localProps.getProperty("kahaa.api.enabled", "false"))
+        buildConfigField("String", "KAHAA_DEV_ADMIN_EMAIL", "\"${localProp("kahaa.dev.admin.email", "")}\"")
+        buildConfigField("String", "KAHAA_DEV_ADMIN_PASSWORD", "\"${localProp("kahaa.dev.admin.password", "")}\"")
     }
 
     buildTypes {
@@ -32,6 +49,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -44,7 +62,15 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
+    implementation(libs.okhttp.logging)
+    implementation(libs.gson)
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)

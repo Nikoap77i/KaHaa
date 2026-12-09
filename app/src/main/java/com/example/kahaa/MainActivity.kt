@@ -10,19 +10,18 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.kahaa.model.AnswerReviewItem
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.kahaa.di.AppContainer
 import com.example.kahaa.model.AppScreen
-import com.example.kahaa.model.EventStatus
-import com.example.kahaa.model.IndonesianQuizBank
-import com.example.kahaa.model.PlaceholderData
 import com.example.kahaa.ui.components.PlayerBottomNavBar
 import com.example.kahaa.ui.screens.admin.AdminLoginScreen
 import com.example.kahaa.ui.screens.admin.AdminShellScreen
@@ -38,6 +37,14 @@ import com.example.kahaa.ui.screens.player.NormalQuizSetupScreen
 import com.example.kahaa.ui.screens.player.ProfileScreen
 import com.example.kahaa.ui.theme.KaHaaTheme
 import com.example.kahaa.ui.theme.QuizCreamBg
+import com.example.kahaa.ui.viewmodel.SimpleViewModelFactory
+import com.example.kahaa.ui.viewmodel.admin.AdminAuthViewModel
+import com.example.kahaa.ui.viewmodel.admin.AdminBankViewModel
+import com.example.kahaa.ui.viewmodel.admin.AdminEventViewModel
+import com.example.kahaa.ui.viewmodel.player.EventViewModel
+import com.example.kahaa.ui.viewmodel.player.HomeViewModel
+import com.example.kahaa.ui.viewmodel.player.NormalQuizViewModel
+import com.example.kahaa.ui.viewmodel.player.PlayerAuthViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,26 +59,41 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun QuizKuApp() {
+fun QuizKuApp(
+    appContainer: AppContainer = (LocalContext.current.applicationContext as? KaHaaApplication)?.appContainer
+        ?: remember { AppContainer() }
+) {
     var currentScreen by remember { mutableStateOf(AppScreen.LOGIN) }
 
-    // Player placeholder state
-    var usernameInput by remember { mutableStateOf("") }
-    var activeUsername by remember { mutableStateOf("Rina") }
+    // Person 1 ViewModels
+    val playerAuthViewModel: PlayerAuthViewModel = viewModel(
+        factory = SimpleViewModelFactory { PlayerAuthViewModel(appContainer.authRepository) }
+    )
+    val homeViewModel: HomeViewModel = viewModel(
+        factory = SimpleViewModelFactory { HomeViewModel(appContainer.quizRepository) }
+    )
+    val normalQuizViewModel: NormalQuizViewModel = viewModel(
+        factory = SimpleViewModelFactory { NormalQuizViewModel(appContainer.quizRepository) }
+    )
+    val eventViewModel: EventViewModel = viewModel(
+        factory = SimpleViewModelFactory { EventViewModel(appContainer.eventRepository) }
+    )
 
-    // Normal quiz placeholder state
-    var selectedCategory by remember { mutableStateOf("Campuran (Semua)") }
-    var selectedDifficulty by remember { mutableStateOf("Sedang") }
-    var activeNormalQuestions by remember { mutableStateOf(IndonesianQuizBank.pickRandomTenMixed()) }
-    var normalQuestionIdx by remember { mutableIntStateOf(0) }
-    var normalSelectedOption by remember { mutableStateOf<Int?>(null) }
-    var normalCorrectCount by remember { mutableIntStateOf(0) }
-    val normalReviews = remember { mutableStateListOf<AnswerReviewItem>() }
+    val playerAuthState by playerAuthViewModel.uiState.collectAsStateWithLifecycle()
+    val homeState by homeViewModel.uiState.collectAsStateWithLifecycle()
+    val normalQuizState by normalQuizViewModel.uiState.collectAsStateWithLifecycle()
+    val eventListState by eventViewModel.listState.collectAsStateWithLifecycle()
+    val eventFlowState by eventViewModel.flowState.collectAsStateWithLifecycle()
 
-    // Event placeholder state
-    var selectedEvent by remember { mutableStateOf(PlaceholderData.events.first()) }
-    var eventQuestionIdx by remember { mutableIntStateOf(0) }
-    var eventSelectedOption by remember { mutableStateOf<Int?>(0) }
+    val activeUsername = playerAuthState.loggedInUsername.orEmpty()
+
+    LaunchedEffect(currentScreen, activeUsername) {
+        if (currentScreen == AppScreen.HOME && activeUsername.isNotBlank()) {
+            homeViewModel.loadHome(activeUsername)
+        } else if (currentScreen == AppScreen.EVENTS) {
+            eventViewModel.loadEvents()
+        }
+    }
 
     val showBottomBar = currentScreen == AppScreen.HOME ||
         currentScreen == AppScreen.EVENTS ||
@@ -80,7 +102,7 @@ fun QuizKuApp() {
     BackHandler(enabled = currentScreen != AppScreen.LOGIN && currentScreen != AppScreen.HOME) {
         currentScreen = when (currentScreen) {
             AppScreen.NORMAL_QUIZ_SETUP -> AppScreen.HOME
-            AppScreen.NORMAL_QUIZ_PLAY -> AppScreen.NORMAL_QUIZ_SETUP
+            AppScreen.NORMAL_QUIZ_PLAY -> AppScreen.HOME
             AppScreen.NORMAL_QUIZ_RESULT -> AppScreen.HOME
             AppScreen.EVENTS -> AppScreen.HOME
             AppScreen.EVENT_DETAIL -> AppScreen.EVENTS
@@ -88,7 +110,7 @@ fun QuizKuApp() {
             AppScreen.EVENT_RESULT -> AppScreen.EVENTS
             AppScreen.PROFILE -> AppScreen.HOME
             AppScreen.ADMIN_LOGIN -> AppScreen.LOGIN
-            AppScreen.ADMIN_PANEL -> AppScreen.HOME
+            AppScreen.ADMIN_PANEL -> if (activeUsername.isNotBlank()) AppScreen.HOME else AppScreen.LOGIN
             else -> AppScreen.LOGIN
         }
     }
@@ -110,21 +132,25 @@ fun QuizKuApp() {
             ) {
                 when (currentScreen) {
                     AppScreen.HOME -> HomeScreen(
-                        username = activeUsername,
-                        activeEvent = PlaceholderData.events.first(),
-                        onPlayNormalQuiz = { currentScreen = AppScreen.NORMAL_QUIZ_SETUP },
+                        uiState = homeState,
+                        onRetry = { homeViewModel.loadHome(activeUsername) },
+                        onPlayNormalQuiz = {
+                            normalQuizViewModel.resetSetupError()
+                            currentScreen = AppScreen.NORMAL_QUIZ_SETUP
+                        },
                         onOpenEvents = { currentScreen = AppScreen.EVENTS },
                         onOpenProfile = { currentScreen = AppScreen.PROFILE },
                         onOpenEventDetail = { ev ->
-                            selectedEvent = ev
+                            eventViewModel.openEventDetail(ev, activeUsername)
                             currentScreen = AppScreen.EVENT_DETAIL
                         }
                     )
 
                     AppScreen.EVENTS -> EventsScreen(
-                        events = PlaceholderData.events,
+                        uiState = eventListState,
+                        onRetry = { eventViewModel.loadEvents() },
                         onEventClick = { ev ->
-                            selectedEvent = ev
+                            eventViewModel.openEventDetail(ev, activeUsername)
                             currentScreen = AppScreen.EVENT_DETAIL
                         }
                     )
@@ -132,7 +158,10 @@ fun QuizKuApp() {
                     AppScreen.PROFILE -> ProfileScreen(
                         username = activeUsername,
                         onOpenAdminLogin = { currentScreen = AppScreen.ADMIN_LOGIN },
-                        onLogout = { currentScreen = AppScreen.LOGIN }
+                        onLogout = {
+                            playerAuthViewModel.logout()
+                            currentScreen = AppScreen.LOGIN
+                        }
                     )
 
                     else -> Unit
@@ -142,118 +171,142 @@ fun QuizKuApp() {
     } else {
         when (currentScreen) {
             AppScreen.LOGIN -> LoginScreen(
-                usernameInput = usernameInput,
-                onUsernameChange = { usernameInput = it },
+                uiState = playerAuthState,
+                onUsernameChange = playerAuthViewModel::onUsernameChange,
                 onStartPlaying = {
-                    activeUsername = usernameInput.trim().ifEmpty { "Rina" }
-                    currentScreen = AppScreen.HOME
+                    if (playerAuthViewModel.submitLogin()) {
+                        currentScreen = AppScreen.HOME
+                    }
                 },
                 onOpenAdminLogin = { currentScreen = AppScreen.ADMIN_LOGIN }
             )
 
             AppScreen.NORMAL_QUIZ_SETUP -> NormalQuizSetupScreen(
-                selectedCategory = selectedCategory,
-                selectedDifficulty = selectedDifficulty,
-                onSelectCategory = { selectedCategory = it },
-                onSelectDifficulty = { selectedDifficulty = it },
+                isLoading = normalQuizState.isLoadingQuestions,
+                errorMessage = normalQuizState.loadError,
                 onBack = { currentScreen = AppScreen.HOME },
                 onStartQuiz = {
-                    activeNormalQuestions = IndonesianQuizBank.pickByCategoryOrMixed(selectedCategory)
-                    normalQuestionIdx = 0
-                    normalSelectedOption = null
-                    normalCorrectCount = 0
-                    normalReviews.clear()
-                    currentScreen = AppScreen.NORMAL_QUIZ_PLAY
+                    normalQuizViewModel.startQuiz {
+                        currentScreen = AppScreen.NORMAL_QUIZ_PLAY
+                    }
                 }
             )
 
-            AppScreen.NORMAL_QUIZ_PLAY -> {
-                val questions = activeNormalQuestions
-                NormalQuizPlayScreen(
-                    questions = questions,
-                    currentIndex = normalQuestionIdx,
-                    selectedOptionIndex = normalSelectedOption,
-                    onSelectOption = { normalSelectedOption = it },
-                    onNext = {
-                        val currentQ = questions[normalQuestionIdx]
-                        val isCorrect = normalSelectedOption == currentQ.correctIndex
-                        if (isCorrect) normalCorrectCount++
-                        normalReviews.add(AnswerReviewItem(currentQ.shortTitle, isCorrect))
+            AppScreen.NORMAL_QUIZ_PLAY -> NormalQuizPlayScreen(
+                uiState = normalQuizState,
+                onSelectOption = normalQuizViewModel::selectOption,
+                onNext = {
+                    normalQuizViewModel.nextOrFinish(activeUsername) {
+                        currentScreen = AppScreen.NORMAL_QUIZ_RESULT
+                    }
+                },
+                onRetrySubmit = { normalQuizViewModel.retrySubmit(activeUsername) },
+                onClose = { currentScreen = AppScreen.HOME }
+            )
 
-                        if (normalQuestionIdx < questions.lastIndex) {
-                            normalQuestionIdx++
-                            normalSelectedOption = null
-                        } else {
-                            currentScreen = AppScreen.NORMAL_QUIZ_RESULT
-                        }
-                    },
-                    onClose = { currentScreen = AppScreen.HOME }
-                )
-            }
-
-            AppScreen.NORMAL_QUIZ_RESULT -> {
-                val reviewsToDisplay = if (normalReviews.isNotEmpty()) {
-                    normalReviews.toList()
-                } else {
-                    PlaceholderData.normalResultSampleReviews
-                }
-                NormalQuizResultScreen(
-                    username = activeUsername,
-                    correctCount = normalCorrectCount,
-                    totalCount = activeNormalQuestions.size,
-                    reviews = reviewsToDisplay,
-                    onPlayAgain = { currentScreen = AppScreen.NORMAL_QUIZ_SETUP },
-                    onBackHome = { currentScreen = AppScreen.HOME }
-                )
-            }
+            AppScreen.NORMAL_QUIZ_RESULT -> NormalQuizResultScreen(
+                username = activeUsername,
+                uiState = normalQuizState,
+                onRetrySubmit = { normalQuizViewModel.retrySubmit(activeUsername) },
+                onPlayAgain = {
+                    normalQuizViewModel.resetSetupError()
+                    currentScreen = AppScreen.NORMAL_QUIZ_SETUP
+                },
+                onBackHome = { currentScreen = AppScreen.HOME }
+            )
 
             AppScreen.EVENT_DETAIL -> EventDetailScreen(
-                event = selectedEvent,
+                uiState = eventFlowState,
                 onBack = { currentScreen = AppScreen.EVENTS },
                 onStartEvent = {
-                    if (selectedEvent.status == EventStatus.FINISHED) {
-                        currentScreen = AppScreen.EVENT_RESULT
-                    } else {
-                        eventQuestionIdx = 0
-                        eventSelectedOption = null
+                    val eventId = eventFlowState.detailInfo?.event?.id ?: return@EventDetailScreen
+                    eventViewModel.startEventQuiz(eventId, activeUsername) {
                         currentScreen = AppScreen.EVENT_QUIZ_PLAY
                     }
+                },
+                onViewLeaderboard = {
+                    val eventId = eventFlowState.detailInfo?.event?.id ?: return@EventDetailScreen
+                    eventViewModel.loadLeaderboard(eventId, activeUsername)
+                    currentScreen = AppScreen.EVENT_RESULT
                 }
             )
 
-            AppScreen.EVENT_QUIZ_PLAY -> {
-                val questions = PlaceholderData.eventQuizQuestions
-                EventQuizPlayScreen(
-                    event = selectedEvent,
-                    questions = questions,
-                    currentIndex = eventQuestionIdx,
-                    selectedOptionIndex = eventSelectedOption,
-                    onSelectOption = { eventSelectedOption = it },
-                    onSubmitAnswer = {
-                        if (eventQuestionIdx < questions.lastIndex) {
-                            eventQuestionIdx++
-                            eventSelectedOption = null
-                        } else {
-                            currentScreen = AppScreen.EVENT_RESULT
-                        }
+            AppScreen.EVENT_QUIZ_PLAY -> EventQuizPlayScreen(
+                uiState = eventFlowState,
+                onSelectOption = eventViewModel::selectOption,
+                onSubmitAnswer = {
+                    eventViewModel.submitAnswerOrFinish(activeUsername) {
+                        currentScreen = AppScreen.EVENT_RESULT
                     }
-                )
-            }
+                },
+                onRetrySubmit = {
+                    eventViewModel.retrySubmitEvent(activeUsername) {
+                        currentScreen = AppScreen.EVENT_RESULT
+                    }
+                }
+            )
 
             AppScreen.EVENT_RESULT -> EventResultScreen(
                 username = activeUsername,
-                leaderboard = PlaceholderData.leaderboard,
+                uiState = eventFlowState,
+                onRetryLeaderboard = {
+                    val eventId = eventFlowState.detailInfo?.event?.id ?: return@EventResultScreen
+                    eventViewModel.loadLeaderboard(eventId, activeUsername)
+                },
                 onBackToEvents = { currentScreen = AppScreen.EVENTS }
             )
 
-            AppScreen.ADMIN_LOGIN -> AdminLoginScreen(
-                onLoginSuccess = { currentScreen = AppScreen.ADMIN_PANEL },
-                onBackToPlayer = { currentScreen = AppScreen.LOGIN }
-            )
+            AppScreen.ADMIN_LOGIN -> {
+                val adminAuthViewModel: AdminAuthViewModel = viewModel(
+                    factory = SimpleViewModelFactory {
+                        AdminAuthViewModel(
+                            authRepository = appContainer.authRepository,
+                            onTokenUpdated = appContainer::updateAdminToken
+                        )
+                    }
+                )
+                val adminLoginState by adminAuthViewModel.uiState.collectAsStateWithLifecycle()
+                AdminLoginScreen(
+                    uiState = adminLoginState,
+                    onEmailChange = adminAuthViewModel::onEmailChange,
+                    onPasswordChange = adminAuthViewModel::onPasswordChange,
+                    onLoginClick = adminAuthViewModel::login,
+                    onLoginSuccess = { currentScreen = AppScreen.ADMIN_PANEL },
+                    onBackToPlayer = { currentScreen = AppScreen.LOGIN }
+                )
+            }
 
-            AppScreen.ADMIN_PANEL -> AdminShellScreen(
-                onExitToPlayer = { currentScreen = AppScreen.HOME }
-            )
+            AppScreen.ADMIN_PANEL -> {
+                val adminAuthViewModel: AdminAuthViewModel = viewModel(
+                    factory = SimpleViewModelFactory {
+                        AdminAuthViewModel(
+                            authRepository = appContainer.authRepository,
+                            onTokenUpdated = appContainer::updateAdminToken
+                        )
+                    }
+                )
+                val adminBankViewModel: AdminBankViewModel = viewModel(
+                    factory = SimpleViewModelFactory {
+                        AdminBankViewModel(adminRepository = appContainer.adminRepository)
+                    }
+                )
+                val adminEventViewModel: AdminEventViewModel = viewModel(
+                    factory = SimpleViewModelFactory {
+                        AdminEventViewModel(adminRepository = appContainer.adminRepository)
+                    }
+                )
+                AdminShellScreen(
+                    bankViewModel = adminBankViewModel,
+                    eventViewModel = adminEventViewModel,
+                    onExitToPlayer = {
+                        currentScreen = if (activeUsername.isNotBlank()) AppScreen.HOME else AppScreen.LOGIN
+                    },
+                    onLogoutAdmin = {
+                        adminAuthViewModel.logout()
+                        currentScreen = AppScreen.ADMIN_LOGIN
+                    }
+                )
+            }
 
             else -> Unit
         }

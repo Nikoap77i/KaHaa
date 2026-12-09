@@ -218,9 +218,9 @@ object PlaceholderData {
     )
 
     val profileHistory = listOf(
-        ProfileHistoryItem("Normal Quiz - Sains", "Sedang • 10 soal", "8/10 benar", "Hari ini"),
+        ProfileHistoryItem("Normal Quiz - Sains", "10 soal", "8/10 benar", "Hari ini"),
         ProfileHistoryItem("Kuis Kemerdekaan RI", "Event Aktif", "Skor 940 (#4)", "Kemarin"),
-        ProfileHistoryItem("Normal Quiz - Umum", "Mudah • 10 soal", "9/10 benar", "2 hari lalu"),
+        ProfileHistoryItem("Normal Quiz - Umum", "10 soal", "9/10 benar", "2 hari lalu"),
         ProfileHistoryItem("Sains Weekend", "Event Selesai", "Skor 860 (#8)", "30 Nov")
     )
 

@@ -112,9 +112,12 @@ fun NeoButton(
     cornerRadius: Dp = 18.dp,
     height: Dp = 54.dp,
     shadowOffsetY: Dp = 4.dp,
+    enabled: Boolean = true,
     leadingIcon: (@Composable () -> Unit)? = null
 ) {
     val shape = RoundedCornerShape(cornerRadius)
+    val effectiveContainer = if (enabled) containerColor else containerColor.copy(alpha = 0.55f)
+    val effectiveContent = if (enabled) contentColor else contentColor.copy(alpha = 0.6f)
     Box(
         modifier = modifier.padding(bottom = shadowOffsetY)
     ) {
@@ -132,9 +135,9 @@ fun NeoButton(
                 .fillMaxWidth()
                 .height(height)
                 .clip(shape)
-                .background(containerColor)
+                .background(effectiveContainer)
                 .border(2.dp, borderColor, shape)
-                .clickable(onClick = onClick)
+                .clickable(enabled = enabled, onClick = onClick)
                 .padding(horizontal = 18.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
@@ -145,7 +148,7 @@ fun NeoButton(
             }
             Text(
                 text = text,
-                color = contentColor,
+                color = effectiveContent,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -295,6 +298,16 @@ fun EventStatusPill(status: EventStatus) {
         EventStatus.ACTIVE -> QuizMint
         EventStatus.UPCOMING -> QuizYellow
         EventStatus.FINISHED -> QuizPurpleSoftBg
+    }
+    StatusPill(text = status.label, backgroundColor = bg)
+}
+
+@Composable
+fun DomainEventStatusPill(status: com.example.kahaa.domain.model.EventStatus) {
+    val bg = when (status) {
+        com.example.kahaa.domain.model.EventStatus.ACTIVE -> QuizMint
+        com.example.kahaa.domain.model.EventStatus.UPCOMING -> QuizYellow
+        com.example.kahaa.domain.model.EventStatus.FINISHED -> QuizPurpleSoftBg
     }
     StatusPill(text = status.label, backgroundColor = bg)
 }

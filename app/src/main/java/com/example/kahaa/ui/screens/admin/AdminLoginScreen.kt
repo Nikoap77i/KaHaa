@@ -22,10 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.kahaa.ui.components.NeoButton
 import com.example.kahaa.ui.components.NeoCard
+import com.example.kahaa.ui.components.NeoErrorBanner
 import com.example.kahaa.ui.components.NeoTextField
 import com.example.kahaa.ui.components.QuestionMarkLogoTile
 import com.example.kahaa.ui.theme.QuizCoral
@@ -44,21 +42,29 @@ import com.example.kahaa.ui.theme.QuizMutedText
 import com.example.kahaa.ui.theme.QuizPurple
 import com.example.kahaa.ui.theme.QuizSkyBlue
 import com.example.kahaa.ui.theme.QuizWhite
+import com.example.kahaa.ui.viewmodel.admin.AdminLoginUiState
 
 @Composable
 fun AdminLoginScreen(
+    uiState: AdminLoginUiState,
+    onEmailChange: (String) -> Unit,
+    onPasswordChange: (String) -> Unit,
+    onLoginClick: () -> Unit,
     onLoginSuccess: () -> Unit,
     onBackToPlayer: () -> Unit
 ) {
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
+    LaunchedEffect(uiState.isAuthenticated) {
+        if (uiState.isAuthenticated) {
+            onLoginSuccess()
+        }
+    }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(QuizPurple)
     ) {
-        // Decorative shapes matching Page 11
+        // Decorative shapes matching Neo-Brutalist design
         Box(
             modifier = Modifier
                 .size(180.dp)
@@ -122,14 +128,19 @@ fun AdminLoginScreen(
                     Spacer(modifier = Modifier.height(6.dp))
 
                     Text(
-                        text = "Masuk untuk mengelola soal, kategori, dan event.",
+                        text = "Masuk untuk mengelola bank soal dan event kuis.",
                         color = QuizMutedText,
                         fontSize = 13.sp,
                         lineHeight = 19.sp,
                         fontWeight = FontWeight.Medium
                     )
 
-                    Spacer(modifier = Modifier.height(22.dp))
+                    if (uiState.errorMessage != null) {
+                        Spacer(modifier = Modifier.height(14.dp))
+                        NeoErrorBanner(message = uiState.errorMessage)
+                    }
+
+                    Spacer(modifier = Modifier.height(18.dp))
 
                     Text(
                         text = "Email",
@@ -139,8 +150,8 @@ fun AdminLoginScreen(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     NeoTextField(
-                        value = email,
-                        onValueChange = { email = it },
+                        value = uiState.email,
+                        onValueChange = onEmailChange,
                         placeholder = "admin@email.com",
                         cornerRadius = 14.dp,
                         shadowOffsetY = 0.dp,
@@ -157,8 +168,8 @@ fun AdminLoginScreen(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     NeoTextField(
-                        value = password,
-                        onValueChange = { password = it },
+                        value = uiState.password,
+                        onValueChange = onPasswordChange,
                         placeholder = "Password",
                         cornerRadius = 14.dp,
                         shadowOffsetY = 0.dp,
@@ -169,8 +180,9 @@ fun AdminLoginScreen(
                     Spacer(modifier = Modifier.height(22.dp))
 
                     NeoButton(
-                        text = "Masuk",
-                        onClick = onLoginSuccess,
+                        text = if (uiState.isLoading) "Memverifikasi..." else "Masuk",
+                        onClick = onLoginClick,
+                        enabled = !uiState.isLoading,
                         containerColor = QuizPurple,
                         contentColor = QuizWhite,
                         cornerRadius = 16.dp,

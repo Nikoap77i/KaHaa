@@ -2,7 +2,6 @@ package com.example.kahaa.ui.screens.player
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,12 +28,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.kahaa.model.QuizEvent
+import com.example.kahaa.core.util.DateTimeHelper
+import com.example.kahaa.domain.model.QuizEvent
 import com.example.kahaa.ui.components.AvatarCircle
-import com.example.kahaa.ui.components.EventStatusPill
+import com.example.kahaa.ui.components.DomainEventStatusPill
 import com.example.kahaa.ui.components.NeoButton
 import com.example.kahaa.ui.components.NeoCard
+import com.example.kahaa.ui.components.NeoEmptyCard
+import com.example.kahaa.ui.components.NeoErrorBanner
 import com.example.kahaa.ui.components.NeoIconBox
+import com.example.kahaa.ui.components.NeoLoadingCard
 import com.example.kahaa.ui.theme.QuizCoral
 import com.example.kahaa.ui.theme.QuizCreamBg
 import com.example.kahaa.ui.theme.QuizDarkInk
@@ -44,18 +47,20 @@ import com.example.kahaa.ui.theme.QuizPurple
 import com.example.kahaa.ui.theme.QuizSkyBlue
 import com.example.kahaa.ui.theme.QuizWhite
 import com.example.kahaa.ui.theme.QuizYellow
+import com.example.kahaa.ui.viewmodel.player.HomeUiState
 
 @Composable
 fun HomeScreen(
-    username: String,
-    activeEvent: QuizEvent,
+    uiState: HomeUiState,
+    onRetry: () -> Unit,
     onPlayNormalQuiz: () -> Unit,
     onOpenEvents: () -> Unit,
     onOpenProfile: () -> Unit,
     onOpenEventDetail: (QuizEvent) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val avatarLetter = username.trim().firstOrNull()?.uppercase() ?: "R"
+    val displayName = uiState.username.ifBlank { "Pemain" }
+    val avatarLetter = displayName.trim().firstOrNull()?.uppercase() ?: "P"
 
     Column(
         modifier = modifier
@@ -74,7 +79,7 @@ fun HomeScreen(
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Halo, $username",
+                    text = "Halo, $displayName",
                     color = QuizDarkInk,
                     fontSize = 21.sp,
                     fontWeight = FontWeight.ExtraBold
@@ -86,7 +91,7 @@ fun HomeScreen(
                     fontWeight = FontWeight.Medium
                 )
             }
-            // 42 kuis badge
+            // Dynamic quiz count badge
             Box(modifier = Modifier.padding(bottom = 3.dp)) {
                 Box(
                     modifier = Modifier
@@ -103,7 +108,7 @@ fun HomeScreen(
                         .padding(horizontal = 14.dp, vertical = 8.dp)
                 ) {
                     Text(
-                        text = "42 kuis",
+                        text = "${uiState.totalQuizzesPlayed} kuis",
                         color = QuizDarkInk,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.ExtraBold
@@ -130,7 +135,6 @@ fun HomeScreen(
                     .background(QuizPurple)
                     .border(2.dp, QuizDarkInk, RoundedCornerShape(24.dp))
             ) {
-                // Top-right decorative yellow circle
                 Box(
                     modifier = Modifier
                         .size(110.dp)
@@ -153,7 +157,7 @@ fun HomeScreen(
                     )
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = "10 pertanyaan acak dari\nkategori pilihanmu.",
+                        text = "10 pertanyaan acak campuran\n(2 soal per kategori).",
                         color = QuizWhite.copy(alpha = 0.94f),
                         fontSize = 14.sp,
                         lineHeight = 20.sp,
@@ -174,7 +178,7 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(18.dp))
 
-        // Two square-ish action cards: Events & Profil
+        // Two action cards: Events & Profil
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(14.dp)
@@ -222,7 +226,7 @@ fun HomeScreen(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Statistik dan\nriwayat",
+                        text = "Statistik &\npenguasaan",
                         color = QuizDarkInk.copy(alpha = 0.9f),
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
@@ -243,47 +247,69 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        NeoCard(
-            backgroundColor = QuizWhite,
-            cornerRadius = 22.dp,
-            shadowOffsetY = 5.dp,
-            contentPadding = PaddingValues(16.dp),
-            onClick = { onOpenEventDetail(activeEvent) }
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                NeoIconBox(
-                    backgroundColor = QuizSkyBlue,
-                    size = 50.dp,
-                    cornerRadius = 14.dp
-                ) {
-                    Text(
-                        text = "#1",
-                        color = QuizDarkInk,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.ExtraBold
-                    )
+        when {
+            uiState.isLoading -> NeoLoadingCard("Memuat event aktif...")
+            uiState.errorMessage != null -> NeoErrorBanner(
+                message = uiState.errorMessage,
+                onRetry = onRetry
+            )
+            uiState.activeEvents.isEmpty() -> NeoEmptyCard(
+                title = "Belum ada event aktif",
+                subtitle = "Cek jadwal event mendatang atau leaderboard event selesai di menu Events.",
+                actionLabel = "Lihat Semua Event",
+                onAction = onOpenEvents
+            )
+            else -> {
+                uiState.activeEvents.forEachIndexed { idx, event ->
+                    NeoCard(
+                        modifier = Modifier.padding(bottom = 12.dp),
+                        backgroundColor = QuizWhite,
+                        cornerRadius = 22.dp,
+                        shadowOffsetY = 5.dp,
+                        contentPadding = PaddingValues(16.dp),
+                        onClick = { onOpenEventDetail(event) }
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            NeoIconBox(
+                                backgroundColor = QuizSkyBlue,
+                                size = 50.dp,
+                                cornerRadius = 14.dp
+                            ) {
+                                Text(
+                                    text = "#${idx + 1}",
+                                    color = QuizDarkInk,
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(14.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = event.eventName,
+                                    color = QuizDarkInk,
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = DateTimeHelper.formatShortEventWindow(
+                                        event.startDate,
+                                        event.endDate,
+                                        event.status
+                                    ),
+                                    color = QuizMutedText,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Medium
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(8.dp))
+                            DomainEventStatusPill(status = event.status)
+                        }
+                    }
                 }
-                Spacer(modifier = Modifier.width(14.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = activeEvent.title,
-                        color = QuizDarkInk,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.ExtraBold
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "Berakhir pukul 20.00",
-                        color = QuizMutedText,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium
-                    )
-                }
-                Spacer(modifier = Modifier.width(8.dp))
-                EventStatusPill(status = activeEvent.status)
             }
         }
 

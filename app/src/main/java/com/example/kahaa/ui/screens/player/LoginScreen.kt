@@ -32,6 +32,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.kahaa.ui.components.NeoButton
+import com.example.kahaa.ui.components.NeoErrorBanner
 import com.example.kahaa.ui.components.NeoTextField
 import com.example.kahaa.ui.components.QuestionMarkLogoTile
 import com.example.kahaa.ui.theme.QuizCoral
@@ -41,10 +42,11 @@ import com.example.kahaa.ui.theme.QuizPurple
 import com.example.kahaa.ui.theme.QuizSkyBlue
 import com.example.kahaa.ui.theme.QuizWhite
 import com.example.kahaa.ui.theme.QuizYellow
+import com.example.kahaa.ui.viewmodel.player.PlayerLoginUiState
 
 @Composable
 fun LoginScreen(
-    usernameInput: String,
+    uiState: PlayerLoginUiState,
     onUsernameChange: (String) -> Unit,
     onStartPlaying: () -> Unit,
     onOpenAdminLogin: () -> Unit
@@ -54,7 +56,7 @@ fun LoginScreen(
             .fillMaxSize()
             .background(QuizPurple)
     ) {
-        // Decorative shapes matching Page 1
+        // Decorative shapes
         Box(
             modifier = Modifier
                 .size(230.dp)
@@ -91,7 +93,7 @@ fun LoginScreen(
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
-                Spacer(modifier = Modifier.height(140.dp))
+                Spacer(modifier = Modifier.height(120.dp))
 
                 QuestionMarkLogoTile(
                     size = 66.dp,
@@ -133,12 +135,17 @@ fun LoginScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 NeoTextField(
-                    value = usernameInput,
+                    value = uiState.usernameInput,
                     onValueChange = onUsernameChange,
                     placeholder = "Masukkan username",
                     cornerRadius = 26.dp,
                     minHeight = 56.dp
                 )
+
+                if (uiState.errorMessage != null) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    NeoErrorBanner(message = uiState.errorMessage)
+                }
             }
 
             Column(

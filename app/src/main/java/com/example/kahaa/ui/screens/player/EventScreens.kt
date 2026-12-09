@@ -37,20 +37,24 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.kahaa.model.EventStatus
-import com.example.kahaa.model.LeaderboardEntry
-import com.example.kahaa.model.QuizEvent
-import com.example.kahaa.model.QuizQuestion
+import com.example.kahaa.core.util.DateTimeHelper
+import com.example.kahaa.domain.model.EventStatus
+import com.example.kahaa.domain.model.QuizEvent
 import com.example.kahaa.ui.components.AvatarCircle
 import com.example.kahaa.ui.components.BackChevronIcon
 import com.example.kahaa.ui.components.CalendarNavIcon
 import com.example.kahaa.ui.components.ClockIcon
-import com.example.kahaa.ui.components.EventStatusPill
+import com.example.kahaa.ui.components.DomainEventStatusPill
 import com.example.kahaa.ui.components.NeoButton
 import com.example.kahaa.ui.components.NeoCard
+import com.example.kahaa.ui.components.NeoEmptyCard
+import com.example.kahaa.ui.components.NeoErrorBanner
 import com.example.kahaa.ui.components.NeoIconBox
+import com.example.kahaa.ui.components.NeoLoadingCard
 import com.example.kahaa.ui.components.NeoSquareIconButton
+import com.example.kahaa.ui.components.NeoSuccessBanner
 import com.example.kahaa.ui.components.SquareOutlineIcon
+import com.example.kahaa.ui.components.StatusPill
 import com.example.kahaa.ui.components.TrophyIcon
 import com.example.kahaa.ui.components.UserNavIcon
 import com.example.kahaa.ui.theme.QuizBronze
@@ -66,22 +70,26 @@ import com.example.kahaa.ui.theme.QuizSilver
 import com.example.kahaa.ui.theme.QuizSkyBlue
 import com.example.kahaa.ui.theme.QuizWhite
 import com.example.kahaa.ui.theme.QuizYellow
+import com.example.kahaa.ui.viewmodel.player.EventFlowUiState
+import com.example.kahaa.ui.viewmodel.player.EventListUiState
 
 @Composable
 fun EventsScreen(
-    events: List<QuizEvent>,
+    uiState: EventListUiState,
+    onRetry: () -> Unit,
     onEventClick: (QuizEvent) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val tabs = listOf("Aktif", "Akan datang", "Selesai")
     var selectedTab by remember { mutableStateOf("Aktif") }
+    val cardIconColors = listOf(QuizSkyBlue, QuizCoral, QuizPurpleLight, QuizMint)
 
-    val filteredEvents = remember(events, selectedTab) {
+    val filteredEvents = remember(uiState.events, selectedTab) {
         when (selectedTab) {
-            "Aktif" -> events.filter { it.status == EventStatus.ACTIVE }
-            "Akan datang" -> events.filter { it.status == EventStatus.UPCOMING }
-            "Selesai" -> events.filter { it.status == EventStatus.FINISHED }
-            else -> events
+            "Aktif" -> uiState.events.filter { it.status == EventStatus.ACTIVE }
+            "Akan datang" -> uiState.events.filter { it.status == EventStatus.UPCOMING }
+            "Selesai" -> uiState.events.filter { it.status == EventStatus.FINISHED }
+            else -> uiState.events
         }
     }
 
@@ -145,44 +153,61 @@ fun EventsScreen(
 
         Spacer(modifier = Modifier.height(18.dp))
 
-        filteredEvents.forEach { event ->
-            NeoCard(
-                modifier = Modifier.padding(bottom = 14.dp),
-                backgroundColor = QuizWhite,
-                cornerRadius = 22.dp,
-                shadowOffsetY = 5.dp,
-                contentPadding = PaddingValues(16.dp),
-                onClick = { onEventClick(event) }
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    NeoIconBox(
-                        backgroundColor = event.iconBgColor,
-                        size = 50.dp,
-                        cornerRadius = 14.dp
+        when {
+            uiState.isLoading -> NeoLoadingCard("Memuat daftar event...")
+            uiState.errorMessage != null -> NeoErrorBanner(
+                message = uiState.errorMessage,
+                onRetry = onRetry
+            )
+            filteredEvents.isEmpty() -> NeoEmptyCard(
+                title = "Belum ada event \"$selectedTab\"",
+                subtitle = "Event dengan status ini akan muncul di sini sesuai jadwal."
+            )
+            else -> {
+                filteredEvents.forEachIndexed { idx, event ->
+                    NeoCard(
+                        modifier = Modifier.padding(bottom = 14.dp),
+                        backgroundColor = QuizWhite,
+                        cornerRadius = 22.dp,
+                        shadowOffsetY = 5.dp,
+                        contentPadding = PaddingValues(16.dp),
+                        onClick = { onEventClick(event) }
                     ) {
-                        TrophyIcon(color = QuizDarkInk, modifier = Modifier.size(22.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            NeoIconBox(
+                                backgroundColor = cardIconColors[idx % cardIconColors.size],
+                                size = 50.dp,
+                                cornerRadius = 14.dp
+                            ) {
+                                TrophyIcon(color = QuizDarkInk, modifier = Modifier.size(22.dp))
+                            }
+                            Spacer(modifier = Modifier.width(14.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = event.eventName,
+                                    color = QuizDarkInk,
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = DateTimeHelper.formatShortEventWindow(
+                                        event.startDate,
+                                        event.endDate,
+                                        event.status
+                                    ),
+                                    color = QuizMutedText,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Medium
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(8.dp))
+                            DomainEventStatusPill(status = event.status)
+                        }
                     }
-                    Spacer(modifier = Modifier.width(14.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = event.title,
-                            color = QuizDarkInk,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.ExtraBold
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = event.shortTime,
-                            color = QuizMutedText,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    EventStatusPill(status = event.status)
                 }
             }
         }
@@ -191,10 +216,14 @@ fun EventsScreen(
 
 @Composable
 fun EventDetailScreen(
-    event: QuizEvent,
+    uiState: EventFlowUiState,
     onBack: () -> Unit,
-    onStartEvent: () -> Unit
+    onStartEvent: () -> Unit,
+    onViewLeaderboard: () -> Unit
 ) {
+    val detailInfo = uiState.detailInfo
+    val event = detailInfo?.event
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -222,6 +251,11 @@ fun EventDetailScreen(
             }
 
             Spacer(modifier = Modifier.height(18.dp))
+
+            if (event == null) {
+                NeoLoadingCard("Memuat detail event...")
+                return@Column
+            }
 
             // Hero Purple Banner
             Box(modifier = Modifier.padding(bottom = 5.dp)) {
@@ -291,20 +325,20 @@ fun EventDetailScreen(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = event.title,
+                    text = event.eventName,
                     color = QuizDarkInk,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.ExtraBold,
                     modifier = Modifier.weight(1f)
                 )
                 Spacer(modifier = Modifier.width(10.dp))
-                EventStatusPill(status = event.status)
+                DomainEventStatusPill(status = event.status)
             }
 
             Spacer(modifier = Modifier.height(10.dp))
 
             Text(
-                text = event.description,
+                text = event.description.ifBlank { "Ikuti event kuis dan raih skor terbaik di papan peringkat." },
                 color = QuizMutedText,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
@@ -313,7 +347,6 @@ fun EventDetailScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // Details Card
             NeoCard(
                 backgroundColor = QuizWhite,
                 cornerRadius = 22.dp,
@@ -323,15 +356,15 @@ fun EventDetailScreen(
                 Column(modifier = Modifier.fillMaxWidth()) {
                     EventDetailRow(
                         iconBg = QuizSkyBlue,
-                        label = "Jadwal",
-                        value = event.scheduleText,
+                        label = "Mulai",
+                        value = DateTimeHelper.formatReadableDateTime(event.startDate),
                         icon = { CalendarNavIcon(QuizDarkInk, Modifier.size(18.dp)) }
                     )
                     HorizontalDivider(color = QuizDivider, thickness = 1.dp)
                     EventDetailRow(
                         iconBg = QuizYellow,
-                        label = "Durasi",
-                        value = event.durationText,
+                        label = "Berakhir",
+                        value = DateTimeHelper.formatReadableDateTime(event.endDate),
                         icon = { ClockIcon(QuizDarkInk, Modifier.size(18.dp)) }
                     )
                     HorizontalDivider(color = QuizDivider, thickness = 1.dp)
@@ -350,21 +383,71 @@ fun EventDetailScreen(
                     )
                 }
             }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            if (uiState.detailError != null) {
+                NeoErrorBanner(message = uiState.detailError)
+                Spacer(modifier = Modifier.height(12.dp))
+            }
+
+            if (uiState.startError != null) {
+                NeoErrorBanner(message = uiState.startError)
+                Spacer(modifier = Modifier.height(12.dp))
+            }
+
+            when {
+                event.status == EventStatus.UPCOMING -> {
+                    NeoErrorBanner(
+                        message = "Event belum dimulai. Akan tersedia pada ${DateTimeHelper.formatReadableDateTime(event.startDate)}."
+                    )
+                }
+                detailInfo.hasPlayerParticipated && detailInfo.playerEntry != null -> {
+                    NeoSuccessBanner(
+                        message = "Kamu sudah mengikuti event ini (Peringkat #${detailInfo.playerEntry.rank}, Skor ${detailInfo.playerEntry.score})."
+                    )
+                }
+            }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        NeoButton(
-            text = when (event.status) {
-                EventStatus.FINISHED -> "Lihat Hasil Event"
-                else -> "Mulai Event"
-            },
-            onClick = onStartEvent,
-            containerColor = QuizYellow,
-            contentColor = QuizDarkInk,
-            cornerRadius = 22.dp,
-            height = 56.dp
-        )
+        if (event != null) {
+            when {
+                event.status == EventStatus.FINISHED || detailInfo.hasPlayerParticipated -> {
+                    NeoButton(
+                        text = "Lihat Papan Peringkat",
+                        onClick = onViewLeaderboard,
+                        containerColor = QuizYellow,
+                        contentColor = QuizDarkInk,
+                        cornerRadius = 22.dp,
+                        height = 56.dp
+                    )
+                }
+                event.status == EventStatus.UPCOMING -> {
+                    NeoButton(
+                        text = "Event Belum Tersedia",
+                        onClick = {},
+                        enabled = false,
+                        containerColor = QuizYellow,
+                        contentColor = QuizDarkInk,
+                        cornerRadius = 22.dp,
+                        height = 56.dp
+                    )
+                }
+                else -> {
+                    NeoButton(
+                        text = if (uiState.isStartingQuiz) "Menyiapkan Soal..." else "Mulai Event",
+                        onClick = onStartEvent,
+                        enabled = !uiState.isStartingQuiz && !uiState.isLoadingDetail,
+                        containerColor = QuizYellow,
+                        contentColor = QuizDarkInk,
+                        cornerRadius = 22.dp,
+                        height = 56.dp
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -395,7 +478,7 @@ private fun EventDetailRow(
         Text(
             text = value,
             color = QuizDarkInk,
-            fontSize = 15.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.ExtraBold
         )
     }
@@ -403,19 +486,16 @@ private fun EventDetailRow(
 
 @Composable
 fun EventQuizPlayScreen(
-    event: QuizEvent,
-    questions: List<QuizQuestion>,
-    currentIndex: Int,
-    selectedOptionIndex: Int?,
+    uiState: EventFlowUiState,
     onSelectOption: (Int) -> Unit,
-    onSubmitAnswer: () -> Unit
+    onSubmitAnswer: () -> Unit,
+    onRetrySubmit: () -> Unit
 ) {
-    val question = questions[currentIndex]
+    val event = uiState.detailInfo?.event ?: return
+    val questions = uiState.quizQuestions
+    val question = uiState.currentQuestion ?: return
     val optionLetters = listOf("A", "B", "C", "D")
     val badgeColors = listOf(QuizCoral, QuizSkyBlue, QuizMint, QuizPurpleLight)
-    val totalDisplayCount = maxOf(event.questionCount, questions.size)
-    // Display realistic step progress (e.g. Soal 7 of 20 feel or actual index + 1)
-    val displayNumber = currentIndex + 1
 
     Column(
         modifier = Modifier
@@ -425,7 +505,7 @@ fun EventQuizPlayScreen(
             .navigationBarsPadding()
             .padding(horizontal = 20.dp, vertical = 14.dp)
     ) {
-        // Top pills
+        // Top pills (tanpa countdown timer)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -439,7 +519,7 @@ fun EventQuizPlayScreen(
                     .padding(horizontal = 14.dp, vertical = 7.dp)
             ) {
                 Text(
-                    text = event.title,
+                    text = event.eventName,
                     color = QuizDarkInk,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.ExtraBold
@@ -448,12 +528,12 @@ fun EventQuizPlayScreen(
             Box(
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(QuizCoral)
+                    .background(QuizSkyBlue)
                     .border(2.dp, QuizDarkInk, CircleShape)
                     .padding(horizontal = 14.dp, vertical = 7.dp)
             ) {
                 Text(
-                    text = "Sisa 24:10",
+                    text = "${questions.size} Soal",
                     color = QuizDarkInk,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.ExtraBold
@@ -464,7 +544,7 @@ fun EventQuizPlayScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Soal $displayNumber dari $totalDisplayCount",
+            text = "Soal ${uiState.currentQuestionIndex + 1} dari ${questions.size}",
             color = QuizWhite,
             fontSize = 14.sp,
             fontWeight = FontWeight.ExtraBold
@@ -472,21 +552,19 @@ fun EventQuizPlayScreen(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // 20-dot progress row
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(5.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            val dotTotal = minOf(totalDisplayCount, 20)
-            repeat(dotTotal) { idx ->
+            repeat(questions.size) { idx ->
                 Box(
                     modifier = Modifier
                         .weight(1f)
                         .height(10.dp)
                         .clip(CircleShape)
                         .background(
-                            if (idx <= currentIndex) QuizYellow else QuizPurpleLight.copy(alpha = 0.65f)
+                            if (idx <= uiState.currentQuestionIndex) QuizYellow else QuizPurpleLight.copy(alpha = 0.65f)
                         )
                 )
             }
@@ -516,15 +594,15 @@ fun EventQuizPlayScreen(
 
             Spacer(modifier = Modifier.height(18.dp))
 
-            question.options.forEachIndexed { idx, optionText ->
-                val isSelected = selectedOptionIndex == idx
+            question.options.forEachIndexed { idx, option ->
+                val isSelected = uiState.selectedOptionIndex == idx
                 NeoCard(
                     modifier = Modifier.padding(bottom = 10.dp),
                     backgroundColor = if (isSelected) QuizYellow else QuizWhite,
                     cornerRadius = 18.dp,
                     shadowOffsetY = 4.dp,
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
-                    onClick = { onSelectOption(idx) }
+                    onClick = { if (!uiState.isSubmittingQuiz) onSelectOption(idx) }
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -547,7 +625,7 @@ fun EventQuizPlayScreen(
                         }
                         Spacer(modifier = Modifier.width(14.dp))
                         Text(
-                            text = optionText,
+                            text = option.text,
                             color = QuizDarkInk,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold
@@ -555,13 +633,29 @@ fun EventQuizPlayScreen(
                     }
                 }
             }
+
+            if (uiState.selectionWarning != null) {
+                Spacer(modifier = Modifier.height(6.dp))
+                NeoErrorBanner(message = uiState.selectionWarning)
+            }
+
+            if (uiState.submitError != null) {
+                Spacer(modifier = Modifier.height(6.dp))
+                NeoErrorBanner(message = uiState.submitError, onRetry = onRetrySubmit)
+            }
         }
 
         Spacer(modifier = Modifier.height(10.dp))
 
+        val isLast = uiState.currentQuestionIndex == questions.lastIndex
         NeoButton(
-            text = if (currentIndex == questions.lastIndex) "Selesaikan Event" else "Kirim jawaban",
+            text = when {
+                uiState.isSubmittingQuiz -> "Mengirim Jawaban..."
+                isLast -> "Selesaikan Event"
+                else -> "Kirim jawaban"
+            },
             onClick = onSubmitAnswer,
+            enabled = !uiState.isSubmittingQuiz,
             containerColor = QuizYellow,
             contentColor = QuizDarkInk,
             cornerRadius = 22.dp,
@@ -573,9 +667,15 @@ fun EventQuizPlayScreen(
 @Composable
 fun EventResultScreen(
     username: String,
-    leaderboard: List<LeaderboardEntry>,
+    uiState: EventFlowUiState,
+    onRetryLeaderboard: () -> Unit,
     onBackToEvents: () -> Unit
 ) {
+    val event = uiState.detailInfo?.event
+    val playerEntry = uiState.currentPlayerEntry
+    val normalizedCurrentUser = username.trim().lowercase()
+    val avatarColors = listOf(QuizSkyBlue, QuizMint, QuizPurpleLight, QuizCoral)
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -595,9 +695,9 @@ fun EventResultScreen(
                 }
                 Spacer(modifier = Modifier.width(14.dp))
                 Text(
-                    text = "Hasil Event",
+                    text = event?.eventName ?: "Hasil Event",
                     color = QuizDarkInk,
-                    fontSize = 23.sp,
+                    fontSize = 22.sp,
                     fontWeight = FontWeight.ExtraBold
                 )
             }
@@ -642,26 +742,49 @@ fun EventResultScreen(
                             .padding(vertical = 24.dp, horizontal = 20.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text(
-                            text = "Peringkat kamu",
-                            color = QuizWhite.copy(alpha = 0.92f),
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "#4",
-                            color = QuizWhite,
-                            fontSize = 42.sp,
-                            fontWeight = FontWeight.ExtraBold
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "Skor 940, 17 dari 20 benar",
-                            color = QuizWhite.copy(alpha = 0.92f),
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Medium
-                        )
+                        if (playerEntry != null) {
+                            Text(
+                                text = "Peringkat kamu",
+                                color = QuizWhite.copy(alpha = 0.92f),
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = "#${playerEntry.rank}",
+                                color = QuizWhite,
+                                fontSize = 42.sp,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = "Skor ${playerEntry.score} • ${playerEntry.correctAnswers}/${playerEntry.totalQuestions} benar • ${DateTimeHelper.formatSecondsAsDuration(playerEntry.completionTimeSeconds)}",
+                                color = QuizWhite.copy(alpha = 0.92f),
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium
+                            )
+                        } else {
+                            Text(
+                                text = "Papan Peringkat Event",
+                                color = QuizWhite.copy(alpha = 0.92f),
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Text(
+                                text = "${uiState.leaderboard.size} Peserta",
+                                color = QuizWhite,
+                                fontSize = 32.sp,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = "Kamu belum mengikuti event ini.",
+                                color = QuizWhite.copy(alpha = 0.9f),
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
                     }
                 }
             }
@@ -677,61 +800,78 @@ fun EventResultScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            leaderboard.forEach { entry ->
-                val isCurrentUser = entry.rank == 4
-                val displayName = if (isCurrentUser) username else entry.name
-                val rankBg = when (entry.rank) {
-                    1 -> QuizYellow
-                    2 -> QuizSilver
-                    3 -> QuizBronze
-                    else -> QuizWhite
-                }
-                NeoCard(
-                    modifier = Modifier.padding(bottom = 10.dp),
-                    backgroundColor = if (isCurrentUser) QuizYellow else QuizWhite,
-                    cornerRadius = 18.dp,
-                    shadowOffsetY = 4.dp,
-                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(30.dp)
-                                .clip(CircleShape)
-                                .background(rankBg)
-                                .border(2.dp, QuizDarkInk, CircleShape),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = entry.rank.toString(),
-                                color = QuizDarkInk,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.ExtraBold
-                            )
+            when {
+                uiState.isLoadingLeaderboard -> NeoLoadingCard("Memuat papan peringkat...")
+                uiState.leaderboardError != null -> NeoErrorBanner(
+                    message = uiState.leaderboardError,
+                    onRetry = onRetryLeaderboard
+                )
+                uiState.leaderboard.isEmpty() -> NeoEmptyCard(
+                    title = "Belum ada peserta",
+                    subtitle = "Jadilah yang pertama menyelesaikan event ini untuk memimpin papan peringkat."
+                )
+                else -> {
+                    uiState.leaderboard.forEachIndexed { idx, entry ->
+                        val isCurrentUser = entry.normalizedPlayerName == normalizedCurrentUser
+                        val rankBg = when (entry.rank) {
+                            1 -> QuizYellow
+                            2 -> QuizSilver
+                            3 -> QuizBronze
+                            else -> QuizWhite
                         }
-                        Spacer(modifier = Modifier.width(10.dp))
-                        AvatarCircle(
-                            letter = displayName.firstOrNull()?.toString() ?: "P",
-                            backgroundColor = entry.avatarColor,
-                            size = 36.dp
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Text(
-                            text = displayName,
-                            color = QuizDarkInk,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            modifier = Modifier.weight(1f)
-                        )
-                        Text(
-                            text = entry.score.toString(),
-                            color = QuizDarkInk,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.ExtraBold
-                        )
+                        NeoCard(
+                            modifier = Modifier.padding(bottom = 10.dp),
+                            backgroundColor = if (isCurrentUser) QuizYellow else QuizWhite,
+                            cornerRadius = 18.dp,
+                            shadowOffsetY = 4.dp,
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(30.dp)
+                                        .clip(CircleShape)
+                                        .background(rankBg)
+                                        .border(2.dp, QuizDarkInk, CircleShape),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = entry.rank.toString(),
+                                        color = QuizDarkInk,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(10.dp))
+                                AvatarCircle(
+                                    letter = entry.playerName.firstOrNull()?.toString() ?: "P",
+                                    backgroundColor = avatarColors[idx % avatarColors.size],
+                                    size = 36.dp
+                                )
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = if (isCurrentUser) "${entry.playerName} (Kamu)" else entry.playerName,
+                                        color = QuizDarkInk,
+                                        fontSize = 15.sp,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                    Text(
+                                        text = "${entry.correctAnswers}/${entry.totalQuestions} benar • ${DateTimeHelper.formatSecondsAsDuration(entry.completionTimeSeconds)}",
+                                        color = QuizMutedText,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Medium
+                                    )
+                                }
+                                StatusPill(
+                                    text = "${entry.score}",
+                                    backgroundColor = if (isCurrentUser) QuizWhite else QuizCreamBg
+                                )
+                            }
+                        }
                     }
                 }
             }

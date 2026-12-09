@@ -3,12 +3,9 @@ package com.example.kahaa.ui.screens.player
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -30,28 +27,28 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.kahaa.model.AnswerReviewItem
-import com.example.kahaa.model.PlaceholderData
-import com.example.kahaa.model.QuizQuestion
+import com.example.kahaa.domain.model.NormalQuizAnswerReview
 import com.example.kahaa.ui.components.BackChevronIcon
 import com.example.kahaa.ui.components.CheckIcon
-import com.example.kahaa.ui.components.ClockIcon
 import com.example.kahaa.ui.components.CloseXIcon
 import com.example.kahaa.ui.components.NeoButton
 import com.example.kahaa.ui.components.NeoCard
+import com.example.kahaa.ui.components.NeoErrorBanner
 import com.example.kahaa.ui.components.NeoIconBox
 import com.example.kahaa.ui.components.NeoSquareIconButton
+import com.example.kahaa.ui.components.NeoSuccessBanner
+import com.example.kahaa.ui.components.StatusPill
 import com.example.kahaa.ui.theme.QuizCoral
 import com.example.kahaa.ui.theme.QuizCreamBg
 import com.example.kahaa.ui.theme.QuizDarkInk
 import com.example.kahaa.ui.theme.QuizMint
+import com.example.kahaa.ui.theme.QuizMintSoftBg
 import com.example.kahaa.ui.theme.QuizMutedText
 import com.example.kahaa.ui.theme.QuizPurple
 import com.example.kahaa.ui.theme.QuizPurpleLight
@@ -59,14 +56,12 @@ import com.example.kahaa.ui.theme.QuizPurpleSoftBg
 import com.example.kahaa.ui.theme.QuizSkyBlue
 import com.example.kahaa.ui.theme.QuizWhite
 import com.example.kahaa.ui.theme.QuizYellow
+import com.example.kahaa.ui.viewmodel.player.NormalQuizUiState
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun NormalQuizSetupScreen(
-    selectedCategory: String,
-    selectedDifficulty: String,
-    onSelectCategory: (String) -> Unit,
-    onSelectDifficulty: (String) -> Unit,
+    isLoading: Boolean,
+    errorMessage: String?,
     onBack: () -> Unit,
     onStartQuiz: () -> Unit
 ) {
@@ -99,99 +94,42 @@ fun NormalQuizSetupScreen(
             Spacer(modifier = Modifier.height(14.dp))
 
             Text(
-                text = "Pilih kategori dan tingkat kesulitan.",
+                text = "Mode campuran otomatis dari seluruh kategori pengetahuan Indonesia.",
                 color = QuizMutedText,
                 fontSize = 14.sp,
+                lineHeight = 20.sp,
                 fontWeight = FontWeight.Medium
             )
 
             Spacer(modifier = Modifier.height(22.dp))
 
-            Text(
-                text = "Kategori",
-                color = QuizDarkInk,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.ExtraBold
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                PlaceholderData.setupCategories.forEach { category ->
-                    val isSelected = category == selectedCategory
-                    Box(
-                        modifier = Modifier
-                            .clip(CircleShape)
-                            .background(if (isSelected) QuizPurple else QuizWhite)
-                            .border(2.dp, QuizDarkInk, CircleShape)
-                            .clickable { onSelectCategory(category) }
-                            .padding(horizontal = 20.dp, vertical = 10.dp)
-                    ) {
-                        Text(
-                            text = category,
-                            color = if (isSelected) QuizWhite else QuizDarkInk,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(26.dp))
-
-            Text(
-                text = "Kesulitan",
-                color = QuizDarkInk,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.ExtraBold
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
             NeoCard(
-                backgroundColor = QuizWhite,
-                cornerRadius = 18.dp,
-                shadowOffsetY = 4.dp,
-                contentPadding = PaddingValues(6.dp)
+                backgroundColor = QuizPurple,
+                cornerRadius = 22.dp,
+                shadowOffsetY = 5.dp,
+                contentPadding = PaddingValues(20.dp)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    PlaceholderData.setupDifficulties.forEach { diff ->
-                        val isSelected = diff == selectedDifficulty
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .then(
-                                    if (isSelected) {
-                                        Modifier
-                                            .clip(RoundedCornerShape(12.dp))
-                                            .background(QuizYellow)
-                                            .border(2.dp, QuizDarkInk, RoundedCornerShape(12.dp))
-                                    } else {
-                                        Modifier.clip(RoundedCornerShape(12.dp))
-                                    }
-                                )
-                                .clickable { onSelectDifficulty(diff) }
-                                .padding(vertical = 12.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = diff,
-                                color = QuizDarkInk,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.ExtraBold
-                            )
-                        }
-                    }
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    StatusPill(text = "Mode Campuran (Semua)", backgroundColor = QuizYellow)
+                    Spacer(modifier = Modifier.height(14.dp))
+                    Text(
+                        text = "10 Pertanyaan Acak",
+                        color = QuizWhite,
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = "Setiap kuis otomatis mengambil 2 soal dari masing-masing 5 kategori: Pengetahuan Umum, Budaya, Makanan, Sejarah, dan Geografi & Pariwisata.",
+                        color = QuizWhite.copy(alpha = 0.92f),
+                        fontSize = 13.sp,
+                        lineHeight = 19.sp,
+                        fontWeight = FontWeight.Medium
+                    )
                 }
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             NeoCard(
                 backgroundColor = QuizSkyBlue,
@@ -199,37 +137,36 @@ fun NormalQuizSetupScreen(
                 shadowOffsetY = 4.dp,
                 contentPadding = PaddingValues(16.dp)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    NeoIconBox(
-                        backgroundColor = QuizWhite,
-                        size = 42.dp,
-                        cornerRadius = 12.dp
-                    ) {
-                        ClockIcon()
-                    }
-                    Spacer(modifier = Modifier.width(12.dp))
+                Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = if (selectedCategory == "Campuran (Semua)") {
-                            "10 pertanyaan acak (2 soal per kategori), 15 detik/soal"
-                        } else {
-                            "10 pertanyaan acak ($selectedCategory), 15 detik/soal"
-                        },
+                        text = "Aturan Pengerjaan",
                         color = QuizDarkInk,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = "• Tidak ada batas waktu pengerjaan.\n• Jawaban wajib dipilih sebelum lanjut.\n• Tidak dapat kembali ke soal sebelumnya.",
+                        color = QuizDarkInk,
+                        fontSize = 13.sp,
+                        lineHeight = 20.sp,
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
+            }
+
+            if (errorMessage != null) {
+                Spacer(modifier = Modifier.height(16.dp))
+                NeoErrorBanner(message = errorMessage, onRetry = onStartQuiz)
             }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
         NeoButton(
-            text = "Mulai Quiz",
+            text = if (isLoading) "Menyiapkan Soal..." else "Mulai Quiz",
             onClick = onStartQuiz,
+            enabled = !isLoading,
             containerColor = QuizPurple,
             contentColor = QuizWhite,
             cornerRadius = 24.dp,
@@ -240,14 +177,14 @@ fun NormalQuizSetupScreen(
 
 @Composable
 fun NormalQuizPlayScreen(
-    questions: List<QuizQuestion>,
-    currentIndex: Int,
-    selectedOptionIndex: Int?,
+    uiState: NormalQuizUiState,
     onSelectOption: (Int) -> Unit,
     onNext: () -> Unit,
+    onRetrySubmit: () -> Unit,
     onClose: () -> Unit
 ) {
-    val question = questions[currentIndex]
+    val questions = uiState.questions
+    val question = uiState.currentQuestion ?: return
     val optionLetters = listOf("A", "B", "C", "D")
     val optionDefaultColors = listOf(QuizCoral, QuizWhite, QuizYellow, QuizPurpleLight)
 
@@ -259,7 +196,7 @@ fun NormalQuizPlayScreen(
             .navigationBarsPadding()
             .padding(horizontal = 20.dp, vertical = 14.dp)
     ) {
-        // Top bar
+        // Top bar (tanpa countdown timer)
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -269,32 +206,20 @@ fun NormalQuizPlayScreen(
                 CloseXIcon()
             }
             Text(
-                text = "Soal ${currentIndex + 1} dari ${questions.size}",
+                text = "Soal ${uiState.currentIndex + 1} dari ${questions.size}",
                 color = QuizDarkInk,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.ExtraBold
             )
-            // Placeholder countdown badge matching Page 4
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(QuizCoral)
-                    .border(2.dp, QuizDarkInk, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "12",
-                    color = QuizDarkInk,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.ExtraBold
-                )
-            }
+            StatusPill(
+                text = "Campuran",
+                backgroundColor = QuizYellow
+            )
         }
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        // 10-pill progress indicator
+        // Progress indicator pills
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(5.dp)
@@ -305,7 +230,7 @@ fun NormalQuizPlayScreen(
                         .weight(1f)
                         .height(8.dp)
                         .clip(CircleShape)
-                        .background(if (idx <= currentIndex) QuizDarkInk else QuizWhite)
+                        .background(if (idx <= uiState.currentIndex) QuizDarkInk else QuizWhite)
                 )
             }
         }
@@ -317,7 +242,6 @@ fun NormalQuizPlayScreen(
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
         ) {
-            // Question card
             NeoCard(
                 backgroundColor = QuizWhite,
                 cornerRadius = 22.dp,
@@ -352,9 +276,8 @@ fun NormalQuizPlayScreen(
 
             Spacer(modifier = Modifier.height(18.dp))
 
-            // Options A-D
-            question.options.forEachIndexed { idx, optionText ->
-                val isSelected = selectedOptionIndex == idx
+            question.options.forEachIndexed { idx, option ->
+                val isSelected = uiState.selectedOptionIndex == idx
                 val cardColor = if (isSelected) QuizMint else QuizWhite
                 val badgeColor = if (isSelected) QuizWhite else optionDefaultColors.getOrElse(idx) { QuizWhite }
 
@@ -364,7 +287,7 @@ fun NormalQuizPlayScreen(
                     cornerRadius = 18.dp,
                     shadowOffsetY = 4.dp,
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
-                    onClick = { onSelectOption(idx) }
+                    onClick = { if (!uiState.isSubmitting) onSelectOption(idx) }
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -387,7 +310,7 @@ fun NormalQuizPlayScreen(
                         }
                         Spacer(modifier = Modifier.width(14.dp))
                         Text(
-                            text = optionText,
+                            text = option.text,
                             color = QuizDarkInk,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold
@@ -395,13 +318,29 @@ fun NormalQuizPlayScreen(
                     }
                 }
             }
+
+            if (uiState.selectionWarning != null) {
+                Spacer(modifier = Modifier.height(6.dp))
+                NeoErrorBanner(message = uiState.selectionWarning)
+            }
+
+            if (uiState.submitError != null) {
+                Spacer(modifier = Modifier.height(6.dp))
+                NeoErrorBanner(message = uiState.submitError, onRetry = onRetrySubmit)
+            }
         }
 
         Spacer(modifier = Modifier.height(10.dp))
 
+        val isLast = uiState.currentIndex == questions.lastIndex
         NeoButton(
-            text = if (currentIndex == questions.lastIndex) "Selesai" else "Lanjut",
+            text = when {
+                uiState.isSubmitting -> "Menyimpan Hasil..."
+                isLast -> "Selesai"
+                else -> "Lanjut"
+            },
             onClick = onNext,
+            enabled = !uiState.isSubmitting,
             containerColor = QuizDarkInk,
             contentColor = QuizWhite,
             borderColor = QuizDarkInk,
@@ -415,20 +354,21 @@ fun NormalQuizPlayScreen(
 @Composable
 fun NormalQuizResultScreen(
     username: String,
-    correctCount: Int,
-    totalCount: Int,
-    reviews: List<AnswerReviewItem>,
+    uiState: NormalQuizUiState,
+    onRetrySubmit: () -> Unit,
     onPlayAgain: () -> Unit,
     onBackHome: () -> Unit
 ) {
-    val ratio = if (totalCount > 0) correctCount.toFloat() / totalCount.toFloat() else 0.8f
+    val totalCount = uiState.questions.size
+    val correctCount = uiState.correctCount
+    val ratio = if (totalCount > 0) correctCount.toFloat() / totalCount.toFloat() else 0f
+    val score = uiState.savedAttempt?.score ?: if (totalCount > 0) (correctCount * 100) / totalCount else 0
 
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(QuizPurple)
     ) {
-        // Decorative shapes matching Page 5
         Box(
             modifier = Modifier
                 .size(160.dp)
@@ -459,7 +399,7 @@ fun NormalQuizResultScreen(
                     .verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Spacer(modifier = Modifier.height(18.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
                 // Circular Ring Score
                 Box(
@@ -486,20 +426,28 @@ fun NormalQuizResultScreen(
                             style = Stroke(width = 14.dp.toPx(), cap = StrokeCap.Round)
                         )
                     }
-                    Text(
-                        text = "$correctCount/$totalCount",
-                        color = QuizDarkInk,
-                        fontSize = 32.sp,
-                        fontWeight = FontWeight.ExtraBold
-                    )
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = "$correctCount/$totalCount",
+                            color = QuizDarkInk,
+                            fontSize = 30.sp,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        Text(
+                            text = "Skor $score",
+                            color = QuizMutedText,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
 
-                Spacer(modifier = Modifier.height(22.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
                 Text(
-                    text = "Bagus sekali, $username!",
+                    text = if (correctCount >= 7) "Bagus sekali, $username!" else "Terus berlatih, $username!",
                     color = QuizWhite,
-                    fontSize = 26.sp,
+                    fontSize = 25.sp,
                     fontWeight = FontWeight.ExtraBold,
                     textAlign = TextAlign.Center
                 )
@@ -514,58 +462,33 @@ fun NormalQuizResultScreen(
                     textAlign = TextAlign.Center
                 )
 
-                Spacer(modifier = Modifier.height(26.dp))
+                Spacer(modifier = Modifier.height(14.dp))
+
+                when {
+                    uiState.submitError != null -> NeoErrorBanner(
+                        message = uiState.submitError,
+                        onRetry = onRetrySubmit
+                    )
+                    uiState.isSavedConfirmed -> NeoSuccessBanner(
+                        message = "Hasil percobaan berhasil disimpan ke riwayat statistikmu."
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(22.dp))
 
                 Text(
                     text = "Tinjau jawaban",
                     color = QuizWhite,
-                    fontSize = 17.sp,
+                    fontSize = 18.sp,
                     fontWeight = FontWeight.ExtraBold,
                     modifier = Modifier.fillMaxWidth()
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                reviews.forEach { item ->
-                    NeoCard(
-                        modifier = Modifier.padding(bottom = 10.dp),
-                        backgroundColor = QuizWhite,
-                        cornerRadius = 18.dp,
-                        shadowOffsetY = 4.dp,
-                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            NeoIconBox(
-                                backgroundColor = if (item.isCorrect) QuizMint else QuizCoral,
-                                size = 36.dp,
-                                cornerRadius = 10.dp
-                            ) {
-                                if (item.isCorrect) {
-                                    CheckIcon(color = QuizDarkInk, modifier = Modifier.size(16.dp))
-                                } else {
-                                    CloseXIcon(color = QuizDarkInk, modifier = Modifier.size(15.dp))
-                                }
-                            }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Text(
-                                text = item.title,
-                                color = QuizDarkInk,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Text(
-                                text = if (item.isCorrect) "Benar" else "Salah",
-                                color = QuizDarkInk,
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.ExtraBold
-                            )
-                        }
-                    }
+                uiState.reviews.forEach { item ->
+                    DetailedAnswerReviewCard(review = item)
+                    Spacer(modifier = Modifier.height(12.dp))
                 }
             }
 
@@ -590,6 +513,131 @@ fun NormalQuizResultScreen(
                 cornerRadius = 22.dp,
                 height = 54.dp
             )
+        }
+    }
+}
+
+@Composable
+private fun DetailedAnswerReviewCard(review: NormalQuizAnswerReview) {
+    val letters = listOf("A", "B", "C", "D")
+    NeoCard(
+        backgroundColor = QuizWhite,
+        cornerRadius = 20.dp,
+        shadowOffsetY = 4.dp,
+        contentPadding = PaddingValues(16.dp)
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    NeoIconBox(
+                        backgroundColor = if (review.isCorrect) QuizMint else QuizCoral,
+                        size = 32.dp,
+                        cornerRadius = 9.dp
+                    ) {
+                        if (review.isCorrect) {
+                            CheckIcon(color = QuizDarkInk, modifier = Modifier.size(15.dp))
+                        } else {
+                            CloseXIcon(color = QuizDarkInk, modifier = Modifier.size(14.dp))
+                        }
+                    }
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(
+                        text = "Soal #${review.questionNumber} • ${review.category}",
+                        color = QuizPurple,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
+                StatusPill(
+                    text = if (review.isCorrect) "Benar" else "Salah",
+                    backgroundColor = if (review.isCorrect) QuizMintSoftBg else QuizCoral.copy(alpha = 0.25f)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Text(
+                text = review.questionText,
+                color = QuizDarkInk,
+                fontSize = 15.sp,
+                lineHeight = 21.sp,
+                fontWeight = FontWeight.ExtraBold
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            review.options.forEachIndexed { idx, optText ->
+                val isSelected = idx == review.selectedOptionIndex
+                val isCorrectOption = idx == review.correctOptionIndex
+                val bgColor = when {
+                    isCorrectOption -> QuizMintSoftBg
+                    isSelected && !review.isCorrect -> QuizCoral.copy(alpha = 0.22f)
+                    else -> QuizCreamBg.copy(alpha = 0.45f)
+                }
+                val badgeBg = when {
+                    isCorrectOption -> QuizMint
+                    isSelected && !review.isCorrect -> QuizCoral
+                    else -> QuizWhite
+                }
+                val tag = when {
+                    isSelected && isCorrectOption -> "Pilihanmu (Benar)"
+                    isSelected && !isCorrectOption -> "Pilihanmu"
+                    !review.isCorrect && isCorrectOption -> "Jawaban Benar"
+                    else -> null
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 7.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(bgColor)
+                        .border(
+                            width = if (isSelected || isCorrectOption) 2.dp else 1.dp,
+                            color = QuizDarkInk,
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(26.dp)
+                            .clip(RoundedCornerShape(7.dp))
+                            .background(badgeBg)
+                            .border(1.5.dp, QuizDarkInk, RoundedCornerShape(7.dp)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = letters.getOrElse(idx) { "?" },
+                            color = QuizDarkInk,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(
+                        text = optText,
+                        color = QuizDarkInk,
+                        fontSize = 13.sp,
+                        fontWeight = if (isSelected || isCorrectOption) FontWeight.Bold else FontWeight.Medium,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (tag != null) {
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = tag,
+                            color = QuizDarkInk,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
+                }
+            }
         }
     }
 }
