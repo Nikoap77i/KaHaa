@@ -348,7 +348,7 @@ class AdminBankViewModel(
                         it.copy(
                             isImportingJson = false,
                             importError = null,
-                            statusMessage = "Berhasil mengimpor ${result.data.importedCount} pertanyaan dari JSON."
+                            statusMessage = "Berhasil mengunggah ${result.data.importedCount} pertanyaan dari JSON."
                         )
                     }
                     loadBanks()

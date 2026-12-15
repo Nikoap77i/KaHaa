@@ -44,7 +44,7 @@ import com.example.kahaa.ui.components.AvatarCircle
 import com.example.kahaa.ui.components.BackChevronIcon
 import com.example.kahaa.ui.components.CalendarNavIcon
 import com.example.kahaa.ui.components.ClockIcon
-import com.example.kahaa.ui.components.DomainEventStatusPill
+import com.example.kahaa.ui.components.EventStatusPill
 import com.example.kahaa.ui.components.NeoButton
 import com.example.kahaa.ui.components.NeoCard
 import com.example.kahaa.ui.components.NeoEmptyCard
@@ -205,7 +205,7 @@ fun EventsScreen(
                                 )
                             }
                             Spacer(modifier = Modifier.width(8.dp))
-                            DomainEventStatusPill(status = event.status)
+                            EventStatusPill(status = event.status)
                         }
                     }
                 }
@@ -332,7 +332,7 @@ fun EventDetailScreen(
                     modifier = Modifier.weight(1f)
                 )
                 Spacer(modifier = Modifier.width(10.dp))
-                DomainEventStatusPill(status = event.status)
+                EventStatusPill(status = event.status)
             }
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -371,7 +371,7 @@ fun EventDetailScreen(
                     EventDetailRow(
                         iconBg = QuizCoral,
                         label = "Jumlah soal",
-                        value = event.questionCount.toString(),
+                        value = if (event.questionCount > 0) event.questionCount.toString() else "Sesuai bank soal",
                         icon = { SquareOutlineIcon(QuizDarkInk, Modifier.size(18.dp)) }
                     )
                     HorizontalDivider(color = QuizDivider, thickness = 1.dp)
@@ -402,9 +402,14 @@ fun EventDetailScreen(
                         message = "Event belum dimulai. Akan tersedia pada ${DateTimeHelper.formatReadableDateTime(event.startDate)}."
                     )
                 }
-                detailInfo.hasPlayerParticipated && detailInfo.playerEntry != null -> {
+                detailInfo.hasPlayerParticipated -> {
+                    val entry = detailInfo.playerEntry
                     NeoSuccessBanner(
-                        message = "Kamu sudah mengikuti event ini (Peringkat #${detailInfo.playerEntry.rank}, Skor ${detailInfo.playerEntry.score})."
+                        message = if (entry != null) {
+                            "Kamu sudah mengikuti event ini (Peringkat #${entry.rank}, Skor ${entry.score})."
+                        } else {
+                            "Kamu sudah mengikuti event ini."
+                        }
                     )
                 }
             }

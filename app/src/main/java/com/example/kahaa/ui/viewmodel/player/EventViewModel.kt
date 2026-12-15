@@ -201,18 +201,27 @@ class EventViewModel(
                 )
             ) {
                 is AppResult.Success -> {
+                    val existingEvent = _flowState.value.detailInfo?.event
+                    val resolvedEvent = if (result.data.event.eventName.isNotBlank()) {
+                        result.data.event
+                    } else {
+                        existingEvent ?: result.data.event
+                    }
                     _flowState.update {
                         it.copy(
                             isSubmittingQuiz = false,
                             submitError = null,
                             detailInfo = EventDetailInfo(
-                                event = result.data.event,
+                                event = resolvedEvent,
                                 hasPlayerParticipated = true,
                                 playerEntry = result.data.playerEntry
                             ),
                             currentPlayerEntry = result.data.playerEntry,
                             leaderboard = result.data.leaderboard
                         )
+                    }
+                    if (result.data.leaderboard.isEmpty()) {
+                        loadLeaderboard(eventId, playerName)
                     }
                     loadEvents()
                     onFinished()

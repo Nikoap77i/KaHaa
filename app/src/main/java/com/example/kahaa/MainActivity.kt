@@ -21,8 +21,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.kahaa.di.AppContainer
-import com.example.kahaa.model.AppScreen
 import com.example.kahaa.ui.components.PlayerBottomNavBar
+import com.example.kahaa.ui.navigation.AppScreen
 import com.example.kahaa.ui.screens.admin.AdminLoginScreen
 import com.example.kahaa.ui.screens.admin.AdminShellScreen
 import com.example.kahaa.ui.screens.player.EventDetailScreen
@@ -45,6 +45,7 @@ import com.example.kahaa.ui.viewmodel.player.EventViewModel
 import com.example.kahaa.ui.viewmodel.player.HomeViewModel
 import com.example.kahaa.ui.viewmodel.player.NormalQuizViewModel
 import com.example.kahaa.ui.viewmodel.player.PlayerAuthViewModel
+import com.example.kahaa.ui.viewmodel.player.ProfileViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -78,12 +79,17 @@ fun QuizKuApp(
     val eventViewModel: EventViewModel = viewModel(
         factory = SimpleViewModelFactory { EventViewModel(appContainer.eventRepository) }
     )
+    // Person 2 ViewModel
+    val profileViewModel: ProfileViewModel = viewModel(
+        factory = SimpleViewModelFactory { ProfileViewModel(appContainer.profileRepository) }
+    )
 
     val playerAuthState by playerAuthViewModel.uiState.collectAsStateWithLifecycle()
     val homeState by homeViewModel.uiState.collectAsStateWithLifecycle()
     val normalQuizState by normalQuizViewModel.uiState.collectAsStateWithLifecycle()
     val eventListState by eventViewModel.listState.collectAsStateWithLifecycle()
     val eventFlowState by eventViewModel.flowState.collectAsStateWithLifecycle()
+    val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
 
     val activeUsername = playerAuthState.loggedInUsername.orEmpty()
 
@@ -92,6 +98,8 @@ fun QuizKuApp(
             homeViewModel.loadHome(activeUsername)
         } else if (currentScreen == AppScreen.EVENTS) {
             eventViewModel.loadEvents()
+        } else if (currentScreen == AppScreen.PROFILE && activeUsername.isNotBlank()) {
+            profileViewModel.loadProfile(activeUsername)
         }
     }
 
@@ -157,8 +165,15 @@ fun QuizKuApp(
 
                     AppScreen.PROFILE -> ProfileScreen(
                         username = activeUsername,
+                        uiState = profileState,
+                        onRetry = { profileViewModel.loadProfile(activeUsername) },
+                        onPlayNormalQuiz = {
+                            normalQuizViewModel.resetSetupError()
+                            currentScreen = AppScreen.NORMAL_QUIZ_SETUP
+                        },
                         onOpenAdminLogin = { currentScreen = AppScreen.ADMIN_LOGIN },
                         onLogout = {
+                            profileViewModel.clear()
                             playerAuthViewModel.logout()
                             currentScreen = AppScreen.LOGIN
                         }

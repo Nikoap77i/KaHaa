@@ -30,8 +30,8 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        buildConfigField("String", "KAHAA_API_BASE_URL", "\"${localProp("kahaa.api.baseUrl", "https://api.kahaa.example.com/")}\"")
-        buildConfigField("boolean", "KAHAA_USE_REMOTE_API", localProps.getProperty("kahaa.api.enabled", "false"))
+        buildConfigField("String", "KAHAA_API_BASE_URL", "\"${localProp("kahaa.api.baseUrl", "https://api.2derajat.com/")}\"")
+        buildConfigField("boolean", "KAHAA_USE_REMOTE_API", localProps.getProperty("kahaa.api.enabled", "true"))
         buildConfigField("String", "KAHAA_DEV_ADMIN_EMAIL", "\"${localProp("kahaa.dev.admin.email", "")}\"")
         buildConfigField("String", "KAHAA_DEV_ADMIN_PASSWORD", "\"${localProp("kahaa.dev.admin.password", "")}\"")
     }

@@ -92,8 +92,8 @@ fun AdminQuestionBanksContent(
     var showBankDialog by remember { mutableStateOf(false) }
     var editingBank by remember { mutableStateOf<QuestionBank?>(null) }
     var deleteCandidate by remember { mutableStateOf<QuestionBank?>(null) }
-    var showImportDialog by remember { mutableStateOf(false) }
-    var selectedImportBankId by remember(uiState.banks) {
+    var showUploadDialog by remember { mutableStateOf(false) }
+    var selectedUploadBankId by remember(uiState.banks) {
         mutableStateOf(uiState.banks.firstOrNull()?.id ?: "")
     }
 
@@ -120,8 +120,8 @@ fun AdminQuestionBanksContent(
                 val content = context.contentResolver.openInputStream(uri)?.bufferedReader(StandardCharsets.UTF_8)?.use {
                     it.readText()
                 } ?: ""
-                viewModel.importQuestionsFromJson(selectedImportBankId, content) {
-                    showImportDialog = false
+                viewModel.importQuestionsFromJson(selectedUploadBankId, content) {
+                    showUploadDialog = false
                 }
             } catch (e: Exception) {
                 onNotify("Gagal membaca file JSON: ${e.message ?: "error"}")
@@ -161,24 +161,6 @@ fun AdminQuestionBanksContent(
                         shadowOffsetY = 3.dp
                     )
                 }
-                Box(modifier = Modifier.width(140.dp)) {
-                    NeoButton(
-                        text = "Import JSON",
-                        onClick = {
-                            viewModel.clearImportError()
-                            if (selectedImportBankId.isBlank()) {
-                                selectedImportBankId = uiState.banks.firstOrNull()?.id ?: ""
-                            }
-                            showImportDialog = true
-                        },
-                        containerColor = QuizMintSoftBg,
-                        contentColor = QuizDarkInk,
-                        cornerRadius = 14.dp,
-                        height = 42.dp,
-                        shadowOffsetY = 3.dp,
-                        leadingIcon = { UploadArrowIcon(QuizDarkInk, Modifier.size(15.dp)) }
-                    )
-                }
                 Box(modifier = Modifier.width(172.dp)) {
                     NeoButton(
                         text = "+ Tambah Bank Soal",
@@ -206,7 +188,7 @@ fun AdminQuestionBanksContent(
             Spacer(modifier = Modifier.height(14.dp))
         }
 
-        // Dashed JSON Upload Dropzone
+        // Dashed JSON Upload Dropzone (satu pintu tunggal Upload JSON)
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -214,10 +196,10 @@ fun AdminQuestionBanksContent(
                 .background(QuizPurpleSoftBg)
                 .clickable {
                     viewModel.clearImportError()
-                    if (selectedImportBankId.isBlank()) {
-                        selectedImportBankId = uiState.banks.firstOrNull()?.id ?: ""
+                    if (selectedUploadBankId.isBlank()) {
+                        selectedUploadBankId = uiState.banks.firstOrNull()?.id ?: ""
                     }
-                    showImportDialog = true
+                    showUploadDialog = true
                 }
         ) {
             Canvas(modifier = Modifier.matchParentSize()) {
@@ -475,14 +457,14 @@ fun AdminQuestionBanksContent(
         )
     }
 
-    // Import JSON Dialog
-    if (showImportDialog) {
+    // Upload JSON Dialog
+    if (showUploadDialog) {
         var bankDropdownOpen by remember { mutableStateOf(false) }
-        val selectedBankObj = uiState.banks.firstOrNull { it.id == selectedImportBankId }
+        val selectedBankObj = uiState.banks.firstOrNull { it.id == selectedUploadBankId }
 
         AlertDialog(
-            onDismissRequest = { if (!uiState.isImportingJson) showImportDialog = false },
-            title = { Text("Import Soal dari JSON", fontWeight = FontWeight.ExtraBold) },
+            onDismissRequest = { if (!uiState.isImportingJson) showUploadDialog = false },
+            title = { Text("Upload Soal JSON", fontWeight = FontWeight.ExtraBold) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
@@ -525,7 +507,7 @@ fun AdminQuestionBanksContent(
                                 DropdownMenuItem(
                                     text = { Text("${bank.bankName} (${bank.questionCount} soal)") },
                                     onClick = {
-                                        selectedImportBankId = bank.id
+                                        selectedUploadBankId = bank.id
                                         bankDropdownOpen = false
                                     }
                                 )
@@ -544,9 +526,9 @@ fun AdminQuestionBanksContent(
                     }
 
                     NeoButton(
-                        text = if (uiState.isImportingJson) "Mengimpor..." else "Pilih File JSON",
+                        text = if (uiState.isImportingJson) "Mengunggah..." else "Pilih File JSON",
                         onClick = {
-                            if (selectedImportBankId.isBlank()) {
+                            if (selectedUploadBankId.isBlank()) {
                                 onNotify("Buat atau pilih bank soal terlebih dahulu.")
                             } else {
                                 jsonPickerLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
@@ -571,7 +553,7 @@ fun AdminQuestionBanksContent(
             },
             dismissButton = {
                 TextButton(
-                    onClick = { showImportDialog = false },
+                    onClick = { showUploadDialog = false },
                     enabled = !uiState.isImportingJson
                 ) {
                     Text("Tutup", color = QuizMutedText)

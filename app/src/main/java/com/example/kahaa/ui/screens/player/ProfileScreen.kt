@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -42,10 +41,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.kahaa.model.CategoryAccuracyItem
-import com.example.kahaa.model.PlaceholderData
+import com.example.kahaa.domain.model.CategoryMasteryStat
+import com.example.kahaa.domain.model.NormalQuizAttempt
+import com.example.kahaa.domain.model.ProfileStats
 import com.example.kahaa.ui.components.AvatarCircle
 import com.example.kahaa.ui.components.NeoCard
+import com.example.kahaa.ui.components.NeoEmptyCard
+import com.example.kahaa.ui.components.NeoErrorBanner
+import com.example.kahaa.ui.components.NeoLoadingCard
 import com.example.kahaa.ui.components.StatusPill
 import com.example.kahaa.ui.theme.QuizCoral
 import com.example.kahaa.ui.theme.QuizCreamBg
@@ -58,17 +61,23 @@ import com.example.kahaa.ui.theme.QuizPurpleSoftBg
 import com.example.kahaa.ui.theme.QuizSkyBlue
 import com.example.kahaa.ui.theme.QuizWhite
 import com.example.kahaa.ui.theme.QuizYellow
+import com.example.kahaa.ui.viewmodel.player.ProfileUiState
+import java.util.Locale
 
 @Composable
 fun ProfileScreen(
     username: String,
+    uiState: ProfileUiState,
+    onRetry: () -> Unit,
+    onPlayNormalQuiz: () -> Unit,
     onOpenAdminLogin: () -> Unit,
     onLogout: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val tabs = listOf("Statistik", "Riwayat", "Kategori")
+    val tabs = listOf("Statistik", "Kategori")
     var selectedTab by remember { mutableStateOf("Statistik") }
-    val avatarLetter = username.trim().firstOrNull()?.uppercase() ?: "R"
+    val displayName = username.ifBlank { uiState.playerName.ifBlank { "Pemain" } }
+    val avatarLetter = displayName.trim().firstOrNull()?.uppercase() ?: "P"
 
     Column(
         modifier = modifier
@@ -87,7 +96,7 @@ fun ProfileScreen(
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = username,
+                    text = displayName,
                     color = QuizDarkInk,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.ExtraBold
@@ -115,7 +124,7 @@ fun ProfileScreen(
 
         Spacer(modifier = Modifier.height(18.dp))
 
-        // Segmented Tabs
+        // Segmented Tabs (Statistik & Kategori — tanpa tab Riwayat)
         NeoCard(
             backgroundColor = QuizWhite,
             cornerRadius = 18.dp,
@@ -158,10 +167,25 @@ fun ProfileScreen(
 
         Spacer(modifier = Modifier.height(18.dp))
 
-        when (selectedTab) {
-            "Statistik" -> ProfileStatsSection()
-            "Riwayat" -> ProfileHistorySection()
-            "Kategori" -> ProfileCategoriesSection()
+        val stats = uiState.stats
+        when {
+            uiState.isLoading -> NeoLoadingCard("Memuat statistik profil...")
+            uiState.errorMessage != null -> NeoErrorBanner(
+                message = uiState.errorMessage,
+                onRetry = onRetry
+            )
+            stats == null || stats.isEmpty -> NeoEmptyCard(
+                title = "Belum ada data percobaan",
+                subtitle = "Selesaikan Normal Quiz pertamamu untuk melihat statistik skor, grafik perkembangan, dan penguasaan kategori.",
+                actionLabel = "Main Normal Quiz",
+                onAction = onPlayNormalQuiz
+            )
+            else -> {
+                when (selectedTab) {
+                    "Statistik" -> ProfileStatsSection(stats = stats)
+                    "Kategori" -> ProfileCategoriesSection(masteries = stats.categoryMasteries)
+                }
+            }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -169,22 +193,24 @@ fun ProfileScreen(
 }
 
 @Composable
-private fun ProfileStatsSection() {
-    // 2x2 Stat Grid
+private fun ProfileStatsSection(stats: ProfileStats) {
+    val avgCorrectLabel = String.format(Locale.forLanguageTag("id-ID"), "%.1f/10", stats.averageCorrectCount)
+
+    // 2x2 Stat Grid (100% data nyata dari normal_quiz_attempts)
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         StatMetricCard(
             label = "Kuis dimainkan",
-            value = "42",
+            value = "${stats.totalAttempts}",
             bgColor = QuizYellow,
             textColor = QuizDarkInk,
             modifier = Modifier.weight(1f)
         )
         StatMetricCard(
             label = "Akurasi",
-            value = "78%",
+            value = "${stats.averageAccuracyPercent}%",
             bgColor = QuizMint,
             textColor = QuizDarkInk,
             modifier = Modifier.weight(1f)
@@ -199,14 +225,14 @@ private fun ProfileStatsSection() {
     ) {
         StatMetricCard(
             label = "Skor tertinggi",
-            value = "980",
+            value = "${stats.highestScore}",
             bgColor = QuizCoral,
             textColor = QuizDarkInk,
             modifier = Modifier.weight(1f)
         )
         StatMetricCard(
-            label = "Event diikuti",
-            value = "6",
+            label = "Rata-rata benar",
+            value = avgCorrectLabel,
             bgColor = QuizPurple,
             textColor = QuizWhite,
             modifier = Modifier.weight(1f)
@@ -214,6 +240,10 @@ private fun ProfileStatsSection() {
     }
 
     Spacer(modifier = Modifier.height(18.dp))
+
+    val chartAttempts = stats.recentAttempts.takeLast(10)
+    val startAttemptNumber = (stats.recentAttempts.size - chartAttempts.size) + 1
+    val latest = chartAttempts.last()
 
     // Score Journey Chart Card
     NeoCard(
@@ -234,17 +264,27 @@ private fun ProfileStatsSection() {
                     fontSize = 17.sp,
                     fontWeight = FontWeight.ExtraBold
                 )
-                StatusPill(text = "10 game terakhir", backgroundColor = QuizSkyBlue)
+                StatusPill(
+                    text = if (stats.totalAttempts <= 10) {
+                        "${stats.totalAttempts} percobaan"
+                    } else {
+                        "10 game terakhir"
+                    },
+                    backgroundColor = QuizSkyBlue
+                )
             }
 
             Spacer(modifier = Modifier.height(18.dp))
 
-            ScoreJourneyChart(scores = PlaceholderData.recentScores)
+            ScoreJourneyChart(
+                attempts = chartAttempts,
+                startIndexNumber = startAttemptNumber
+            )
 
             Spacer(modifier = Modifier.height(14.dp))
 
             Text(
-                text = "Game 1: 4/10, game 2: 6/10, ... game 10: 8/10. Rata-rata 6,7 benar.",
+                text = "Terakhir: ${latest.correctAnswers}/${latest.totalQuestions} benar (Skor ${latest.score}). Rata-rata ${String.format(Locale.forLanguageTag("id-ID"), "%.1f", stats.averageCorrectCount)} benar per kuis.",
                 color = QuizDarkInk,
                 fontSize = 12.sp,
                 lineHeight = 18.sp,
@@ -253,12 +293,24 @@ private fun ProfileStatsSection() {
         }
     }
 
-    Spacer(modifier = Modifier.height(18.dp))
-
-    // Category progress bars
-    PlaceholderData.categoryAccuracy.forEach { item ->
-        CategoryProgressRow(item = item)
+    if (stats.categoryMasteries.isNotEmpty()) {
+        Spacer(modifier = Modifier.height(18.dp))
+        Text(
+            text = "Ringkasan Penguasaan Kategori",
+            color = QuizDarkInk,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.ExtraBold
+        )
         Spacer(modifier = Modifier.height(12.dp))
+        val barColors = listOf(QuizPurple, QuizMint, QuizCoral, QuizSkyBlue, QuizYellow)
+        stats.categoryMasteries.forEachIndexed { idx, item ->
+            CategoryProgressRow(
+                item = item,
+                barColor = barColors[idx % barColors.size],
+                showSubLabel = false
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+        }
     }
 }
 
@@ -288,7 +340,7 @@ private fun StatMetricCard(
             Text(
                 text = value,
                 color = textColor,
-                fontSize = 28.sp,
+                fontSize = 26.sp,
                 fontWeight = FontWeight.ExtraBold
             )
         }
@@ -296,7 +348,14 @@ private fun StatMetricCard(
 }
 
 @Composable
-private fun ScoreJourneyChart(scores: List<Int>) {
+private fun ScoreJourneyChart(
+    attempts: List<NormalQuizAttempt>,
+    startIndexNumber: Int
+) {
+    val scores = attempts.map { it.score }
+    val maxScore = scores.maxOrNull() ?: 0
+    val peakIdx = scores.lastIndexOf(maxScore)
+
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
@@ -304,7 +363,7 @@ private fun ScoreJourneyChart(scores: List<Int>) {
                 .height(136.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Y-Axis labels: 10, 5, 0
+            // Y-Axis labels: 100, 50, 0
             Column(
                 modifier = Modifier
                     .fillMaxHeight()
@@ -312,13 +371,16 @@ private fun ScoreJourneyChart(scores: List<Int>) {
                 verticalArrangement = Arrangement.SpaceBetween,
                 horizontalAlignment = Alignment.End
             ) {
-                Text("10", color = QuizMutedText, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                Text("5", color = QuizMutedText, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text("100", color = QuizMutedText, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text("50", color = QuizMutedText, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 Text("0", color = QuizMutedText, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
 
-            // Line + Area Chart Canvas
-            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+            ) {
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     val leftPad = 10.dp.toPx()
                     val rightPad = 10.dp.toPx()
@@ -328,7 +390,6 @@ private fun ScoreJourneyChart(scores: List<Int>) {
                     val chartH = size.height - topPad - bottomPad
 
                     val dashEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 8f), 0f)
-                    // Dashed grid lines for 10, 5, 0
                     listOf(0f, 0.5f, 1f).forEach { frac ->
                         val y = topPad + chartH * frac
                         drawLine(
@@ -340,11 +401,23 @@ private fun ScoreJourneyChart(scores: List<Int>) {
                         )
                     }
 
-                    if (scores.size >= 2) {
+                    if (scores.size == 1) {
+                        val pt = Offset(
+                            x = leftPad + chartW / 2f,
+                            y = topPad + chartH * (1f - (scores[0] / 100f).coerceIn(0f, 1f))
+                        )
+                        drawCircle(color = QuizYellow, radius = 6.dp.toPx(), center = pt)
+                        drawCircle(
+                            color = QuizDarkInk,
+                            radius = 6.dp.toPx(),
+                            center = pt,
+                            style = Stroke(width = 2.5.dp.toPx())
+                        )
+                    } else if (scores.size >= 2) {
                         val stepX = chartW / (scores.size - 1)
                         val points = scores.mapIndexed { idx, value ->
                             val x = leftPad + stepX * idx
-                            val y = topPad + chartH * (1f - (value / 10f).coerceIn(0f, 1f))
+                            val y = topPad + chartH * (1f - (value / 100f).coerceIn(0f, 1f))
                             Offset(x, y)
                         }
 
@@ -371,7 +444,7 @@ private fun ScoreJourneyChart(scores: List<Int>) {
                         )
 
                         points.forEachIndexed { idx, pt ->
-                            val isPeak = idx == 8
+                            val isPeak = idx == peakIdx
                             drawCircle(
                                 color = if (isPeak) QuizYellow else QuizWhite,
                                 radius = if (isPeak) 6.dp.toPx() else 4.5.dp.toPx(),
@@ -391,12 +464,11 @@ private fun ScoreJourneyChart(scores: List<Int>) {
 
         Spacer(modifier = Modifier.height(6.dp))
 
-        // Value labels & X-axis labels row
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 22.dp),
-            horizontalArrangement = Arrangement.SpaceBetween
+                .padding(start = 26.dp),
+            horizontalArrangement = if (scores.size == 1) Arrangement.Center else Arrangement.SpaceBetween
         ) {
             scores.forEachIndexed { idx, score ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -407,7 +479,7 @@ private fun ScoreJourneyChart(scores: List<Int>) {
                         fontWeight = FontWeight.ExtraBold
                     )
                     Text(
-                        text = "G${idx + 1}",
+                        text = "P${startIndexNumber + idx}",
                         color = QuizMutedText,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
@@ -420,87 +492,81 @@ private fun ScoreJourneyChart(scores: List<Int>) {
 }
 
 @Composable
-private fun CategoryProgressRow(item: CategoryAccuracyItem) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = item.name,
-            color = QuizDarkInk,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier.width(72.dp)
-        )
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .height(18.dp)
-                .clip(CircleShape)
-                .background(QuizWhite)
-                .border(2.dp, QuizDarkInk, CircleShape)
+private fun CategoryProgressRow(
+    item: CategoryMasteryStat,
+    barColor: Color,
+    showSubLabel: Boolean
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
         ) {
+            Text(
+                text = item.category,
+                color = QuizDarkInk,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.ExtraBold,
+                modifier = Modifier.width(104.dp)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
             Box(
                 modifier = Modifier
-                    .fillMaxWidth(item.percent / 100f)
-                    .fillMaxHeight()
+                    .weight(1f)
+                    .height(18.dp)
                     .clip(CircleShape)
-                    .background(item.barColor)
-            )
-        }
-        Spacer(modifier = Modifier.width(12.dp))
-        Text(
-            text = "${item.percent}%",
-            color = QuizDarkInk,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier.width(40.dp),
-            textAlign = TextAlign.End
-        )
-    }
-}
-
-@Composable
-private fun ProfileHistorySection() {
-    PlaceholderData.profileHistory.forEach { item ->
-        NeoCard(
-            modifier = Modifier.padding(bottom = 12.dp),
-            backgroundColor = QuizWhite,
-            cornerRadius = 18.dp,
-            shadowOffsetY = 4.dp,
-            contentPadding = PaddingValues(16.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
+                    .background(QuizWhite)
+                    .border(2.dp, QuizDarkInk, CircleShape)
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = item.title,
-                        color = QuizDarkInk,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.ExtraBold
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "${item.categoryOrType} • ${item.dateLabel}",
-                        color = QuizMutedText,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium
+                if (item.masteryPercent > 0) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth((item.masteryPercent / 100f).coerceIn(0.04f, 1f))
+                            .fillMaxHeight()
+                            .clip(CircleShape)
+                            .background(barColor)
                     )
                 }
-                StatusPill(text = item.scoreLabel, backgroundColor = QuizYellow)
             }
+            Spacer(modifier = Modifier.width(10.dp))
+            Text(
+                text = "${item.masteryPercent}%",
+                color = QuizDarkInk,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.ExtraBold,
+                modifier = Modifier.width(42.dp),
+                textAlign = TextAlign.End
+            )
+        }
+        if (showSubLabel) {
+            Spacer(modifier = Modifier.height(4.dp))
+            val subText = if (item.totalQuizAppearances > 0) {
+                "${item.totalCorrect}/${item.totalQuestionsAnswered} soal benar • ${item.perfectQuizCount}/${item.totalQuizAppearances} kuis sempurna"
+            } else {
+                "${item.totalCorrect}/${item.totalQuestionsAnswered} soal benar"
+            }
+            Text(
+                text = subText,
+                color = QuizMutedText,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Medium
+            )
         }
     }
 }
 
 @Composable
-private fun ProfileCategoriesSection() {
-    val allCategories = PlaceholderData.categoryAccuracy + listOf(
-        CategoryAccuracyItem("Teknologi", 88, QuizSkyBlue),
-        CategoryAccuracyItem("Olahraga", 70, QuizYellow)
-    )
+private fun ProfileCategoriesSection(masteries: List<CategoryMasteryStat>) {
+    val barColors = listOf(QuizPurple, QuizMint, QuizCoral, QuizSkyBlue, QuizYellow)
+
+    if (masteries.isEmpty()) {
+        NeoEmptyCard(
+            title = "Belum ada statistik kategori",
+            subtitle = "Penguasaan kategori akan dihitung otomatis setelah kamu menyelesaikan Normal Quiz."
+        )
+        return
+    }
+
     NeoCard(
         backgroundColor = QuizWhite,
         cornerRadius = 22.dp,
@@ -509,15 +575,27 @@ private fun ProfileCategoriesSection() {
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Text(
-                text = "Akurasi per Kategori",
+                text = "Penguasaan per Kategori",
                 color = QuizDarkInk,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.ExtraBold
             )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = "Rata-rata skor dari 2 soal per kategori di setiap percobaan Normal Quiz.",
+                color = QuizMutedText,
+                fontSize = 12.sp
+            )
             Spacer(modifier = Modifier.height(16.dp))
-            allCategories.forEach { item ->
-                CategoryProgressRow(item = item)
-                Spacer(modifier = Modifier.height(12.dp))
+            masteries.forEachIndexed { idx, item ->
+                CategoryProgressRow(
+                    item = item,
+                    barColor = barColors[idx % barColors.size],
+                    showSubLabel = true
+                )
+                if (idx < masteries.lastIndex) {
+                    Spacer(modifier = Modifier.height(14.dp))
+                }
             }
         }
     }

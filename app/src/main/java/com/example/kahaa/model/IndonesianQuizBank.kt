@@ -1,5 +1,14 @@
 package com.example.kahaa.model
 
+data class SeedQuizQuestion(
+    val id: String,
+    val category: String = "Pengetahuan Umum",
+    val shortTitle: String,
+    val question: String,
+    val options: List<String>,
+    val correctIndex: Int
+)
+
 object IndonesianQuizBank {
     val categories = listOf(
         "Pengetahuan Umum",
@@ -9,8 +18,8 @@ object IndonesianQuizBank {
         "Geografi & Pariwisata"
     )
 
-    val allQuestions: List<QuizQuestion> = listOf(
-        QuizQuestion(
+    val allQuestions: List<SeedQuizQuestion> = listOf(
+        SeedQuizQuestion(
             id = "pu-01",
             category = "Pengetahuan Umum",
             shortTitle = "Semboyan negara Indonesia",
@@ -18,7 +27,7 @@ object IndonesianQuizBank {
             options = listOf("Bhinneka Tunggal Ika", "Merdeka atau Mati", "Tut Wuri Handayani", "Pancasila Sakti"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-02",
             category = "Pengetahuan Umum",
             shortTitle = "Jumlah bulu sayap Garuda",
@@ -26,7 +35,7 @@ object IndonesianQuizBank {
             options = listOf("17", "45", "8", "19"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-03",
             category = "Pengetahuan Umum",
             shortTitle = "Lagu kebangsaan Indonesia",
@@ -34,7 +43,7 @@ object IndonesianQuizBank {
             options = listOf("Garuda Pancasila", "Tanah Airku", "Indonesia Pusaka", "Indonesia Raya"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-04",
             category = "Pengetahuan Umum",
             shortTitle = "Mata uang resmi Indonesia",
@@ -42,7 +51,7 @@ object IndonesianQuizBank {
             options = listOf("Rupiah", "Baht", "Ringgit", "Peso"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-05",
             category = "Pengetahuan Umum",
             shortTitle = "Dasar negara Indonesia",
@@ -50,7 +59,7 @@ object IndonesianQuizBank {
             options = listOf("Pancasila", "Sumpah Pemuda", "UUD 1945", "Ketuhanan"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-06",
             category = "Pengetahuan Umum",
             shortTitle = "Hari Pendidikan Nasional",
@@ -58,7 +67,7 @@ object IndonesianQuizBank {
             options = listOf("1 Juni", "2 Mei", "17 Agustus", "20 Mei"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-07",
             category = "Pengetahuan Umum",
             shortTitle = "Warna bendera Indonesia",
@@ -66,7 +75,7 @@ object IndonesianQuizBank {
             options = listOf("Merah dan Putih", "Merah dan Biru", "Merah dan Kuning", "Putih dan Hijau"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-08",
             category = "Pengetahuan Umum",
             shortTitle = "Presiden pertama Indonesia",
@@ -74,7 +83,7 @@ object IndonesianQuizBank {
             options = listOf("Soeharto", "Ir. Soekarno", "B.J. Habibie", "Mohammad Hatta"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-09",
             category = "Pengetahuan Umum",
             shortTitle = "Lembaga legislatif DPR",
@@ -82,7 +91,7 @@ object IndonesianQuizBank {
             options = listOf("MK", "BPK", "DPR", "KPK"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-10",
             category = "Pengetahuan Umum",
             shortTitle = "Bandara utama Jakarta",
@@ -90,7 +99,7 @@ object IndonesianQuizBank {
             options = listOf("Kualanamu", "Juanda", "Ngurah Rai", "Soekarno-Hatta"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-11",
             category = "Pengetahuan Umum",
             shortTitle = "Organisasi Asia Tenggara",
@@ -98,7 +107,7 @@ object IndonesianQuizBank {
             options = listOf("NATO", "APEC", "ASEAN", "OPEC"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-12",
             category = "Pengetahuan Umum",
             shortTitle = "Jumlah provinsi Indonesia",
@@ -106,7 +115,7 @@ object IndonesianQuizBank {
             options = listOf("38 provinsi", "36 provinsi", "40 provinsi", "34 provinsi"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-13",
             category = "Pengetahuan Umum",
             shortTitle = "Satelit pertama Indonesia",
@@ -114,7 +123,7 @@ object IndonesianQuizBank {
             options = listOf("Telkom-1", "Palapa A1", "Garuda-1", "Nusantara-1"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-14",
             category = "Pengetahuan Umum",
             shortTitle = "Hari Kesaktian Pancasila",
@@ -122,7 +131,7 @@ object IndonesianQuizBank {
             options = listOf("17 Agustus", "1 Juni", "1 Oktober", "10 November"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-15",
             category = "Pengetahuan Umum",
             shortTitle = "Bahasa resmi Indonesia",
@@ -130,7 +139,7 @@ object IndonesianQuizBank {
             options = listOf("Bahasa Indonesia", "Bahasa Sunda", "Bahasa Melayu", "Bahasa Jawa"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-16",
             category = "Pengetahuan Umum",
             shortTitle = "Pelabuhan penyeberangan ke Bali",
@@ -138,7 +147,7 @@ object IndonesianQuizBank {
             options = listOf("Ketapang", "Merak", "Bakauheni", "Tanjung Perak"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-17",
             category = "Pengetahuan Umum",
             shortTitle = "Pencipta lagu Indonesia Raya",
@@ -146,7 +155,7 @@ object IndonesianQuizBank {
             options = listOf("W.R. Supratman", "Kusbini", "Ibu Sud", "Ismail Marzuki"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-18",
             category = "Pengetahuan Umum",
             shortTitle = "Hari Sumpah Pemuda",
@@ -154,7 +163,7 @@ object IndonesianQuizBank {
             options = listOf("20 Mei", "22 Desember", "28 Oktober", "1 Juni"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-19",
             category = "Pengetahuan Umum",
             shortTitle = "Kepanjangan NKRI",
@@ -162,7 +171,7 @@ object IndonesianQuizBank {
             options = listOf("Negara Kesatuan Rakyat Indonesia", "Negara Kedaulatan Rakyat Indonesia", "Negara Kesatuan Republik Indonesia", "Nasionalisme Kebangsaan Rakyat Indonesia"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "pu-20",
             category = "Pengetahuan Umum",
             shortTitle = "Lokasi Gedung Sate",
@@ -170,7 +179,7 @@ object IndonesianQuizBank {
             options = listOf("Semarang", "Medan", "Bandung", "Surabaya"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-01",
             category = "Budaya",
             shortTitle = "Asal Tari Saman",
@@ -178,7 +187,7 @@ object IndonesianQuizBank {
             options = listOf("Aceh", "Riau", "Sumatera Barat", "Sumatera Utara"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-02",
             category = "Budaya",
             shortTitle = "Alat musik Angklung",
@@ -186,7 +195,7 @@ object IndonesianQuizBank {
             options = listOf("Sasando", "Kolintang", "Gamelan", "Angklung"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-03",
             category = "Budaya",
             shortTitle = "Kain tradisional Batik",
@@ -194,7 +203,7 @@ object IndonesianQuizBank {
             options = listOf("Batik", "Lurik", "Ulos", "Songket"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-04",
             category = "Budaya",
             shortTitle = "Rumah adat Minangkabau",
@@ -202,7 +211,7 @@ object IndonesianQuizBank {
             options = listOf("Joglo", "Tongkonan", "Rumah Gadang", "Honai"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-05",
             category = "Budaya",
             shortTitle = "Asal kesenian Reog",
@@ -210,7 +219,7 @@ object IndonesianQuizBank {
             options = listOf("Solo", "Cirebon", "Banyuwangi", "Ponorogo"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-06",
             category = "Budaya",
             shortTitle = "Alat musik Sasando",
@@ -218,7 +227,7 @@ object IndonesianQuizBank {
             options = listOf("Sasando", "Kecapi", "Sape", "Tifa"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-07",
             category = "Budaya",
             shortTitle = "Upacara Ngaben Bali",
@@ -226,7 +235,7 @@ object IndonesianQuizBank {
             options = listOf("Kasada", "Ngaben", "Sekaten", "Rambu Solo"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-08",
             category = "Budaya",
             shortTitle = "Asal Tari Kecak",
@@ -234,7 +243,7 @@ object IndonesianQuizBank {
             options = listOf("Nusa Tenggara Barat", "Jawa Timur", "Bali", "Lampung"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-09",
             category = "Budaya",
             shortTitle = "Rumah adat Tongkonan",
@@ -242,7 +251,7 @@ object IndonesianQuizBank {
             options = listOf("Tongkonan", "Baileo", "Limas", "Lamin"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-10",
             category = "Budaya",
             shortTitle = "Pemimpin pertunjukan wayang",
@@ -250,7 +259,7 @@ object IndonesianQuizBank {
             options = listOf("Empu", "Niyaga", "Dalang", "Sinden"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-11",
             category = "Budaya",
             shortTitle = "Asal Tari Pendet",
@@ -258,7 +267,7 @@ object IndonesianQuizBank {
             options = listOf("Gorontalo", "Bali", "Banten", "Madura"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-12",
             category = "Budaya",
             shortTitle = "Senjata tradisional Keris",
@@ -266,7 +275,7 @@ object IndonesianQuizBank {
             options = listOf("Rencong", "Keris", "Mandau", "Kujang"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-13",
             category = "Budaya",
             shortTitle = "Asal alat musik Kolintang",
@@ -274,7 +283,7 @@ object IndonesianQuizBank {
             options = listOf("Bengkulu", "Kalimantan Timur", "Maluku", "Sulawesi Utara"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-14",
             category = "Budaya",
             shortTitle = "Tradisi lompat batu Nias",
@@ -282,7 +291,7 @@ object IndonesianQuizBank {
             options = listOf("Tabuik", "Karapan Sapi", "Pasola", "Fahombo"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-15",
             category = "Budaya",
             shortTitle = "Asal Tari Jaipong",
@@ -290,7 +299,7 @@ object IndonesianQuizBank {
             options = listOf("DKI Jakarta", "DI Yogyakarta", "Jawa Barat", "Jawa Tengah"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-16",
             category = "Budaya",
             shortTitle = "Kain tenun Ulos",
@@ -298,7 +307,7 @@ object IndonesianQuizBank {
             options = listOf("Ulos", "Gringsing", "Tapis", "Sasirangan"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-17",
             category = "Budaya",
             shortTitle = "Pakaian adat Beskap",
@@ -306,7 +315,7 @@ object IndonesianQuizBank {
             options = listOf("Payas Agung", "Teluk Belanga", "Beskap", "Ulee Balang"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-18",
             category = "Budaya",
             shortTitle = "Ikon budaya Ondel-ondel",
@@ -314,7 +323,7 @@ object IndonesianQuizBank {
             options = listOf("Sunda", "Betawi", "Banjar", "Sasak"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-19",
             category = "Budaya",
             shortTitle = "Alat musik tiup Suling",
@@ -322,7 +331,7 @@ object IndonesianQuizBank {
             options = listOf("Bonang", "Suling", "Rebab", "Kendang"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "bd-20",
             category = "Budaya",
             shortTitle = "Asal Tari Piring",
@@ -330,7 +339,7 @@ object IndonesianQuizBank {
             options = listOf("Kalimantan Barat", "Jambi", "Sumatera Barat", "Bangka Belitung"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-01",
             category = "Makanan",
             shortTitle = "Rendang Minangkabau",
@@ -338,7 +347,7 @@ object IndonesianQuizBank {
             options = listOf("Empal", "Gulai", "Semur", "Rendang"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-02",
             category = "Makanan",
             shortTitle = "Asal makanan Gudeg",
@@ -346,7 +355,7 @@ object IndonesianQuizBank {
             options = listOf("Yogyakarta", "Cirebon", "Malang", "Surakarta"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-03",
             category = "Makanan",
             shortTitle = "Pempek khas Palembang",
@@ -354,7 +363,7 @@ object IndonesianQuizBank {
             options = listOf("Siomay", "Tekwan", "Pempek", "Otak-otak"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-04",
             category = "Makanan",
             shortTitle = "Kerak Telor Betawi",
@@ -362,7 +371,7 @@ object IndonesianQuizBank {
             options = listOf("Kerak Telor", "Soto Betawi", "Lontong Sayur", "Ketoprak"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-05",
             category = "Makanan",
             shortTitle = "Bumbu hitam Rawon",
@@ -370,7 +379,7 @@ object IndonesianQuizBank {
             options = listOf("Kluwek", "Asam jawa", "Terasi", "Kecap manis"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-06",
             category = "Makanan",
             shortTitle = "Asal makanan Papeda",
@@ -378,7 +387,7 @@ object IndonesianQuizBank {
             options = listOf("Bali", "Papua", "Lampung", "Banten"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-07",
             category = "Makanan",
             shortTitle = "Bahan saus Gado-gado",
@@ -386,7 +395,7 @@ object IndonesianQuizBank {
             options = listOf("Tauco", "Kacang tanah", "Petis udang", "Santan kelapa"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-08",
             category = "Makanan",
             shortTitle = "Asal Ayam Betutu",
@@ -394,7 +403,7 @@ object IndonesianQuizBank {
             options = listOf("Sulawesi Tengah", "Bali", "Jawa Tengah", "Nusa Tenggara Barat"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-09",
             category = "Makanan",
             shortTitle = "Asal Coto Makassar",
@@ -402,7 +411,7 @@ object IndonesianQuizBank {
             options = listOf("Sulawesi Tenggara", "Sulawesi Barat", "Gorontalo", "Sulawesi Selatan"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-10",
             category = "Makanan",
             shortTitle = "Minuman Bir Pletok",
@@ -410,7 +419,7 @@ object IndonesianQuizBank {
             options = listOf("Bir Pletok", "Sarabba", "Sekoteng", "Bajigur"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-11",
             category = "Makanan",
             shortTitle = "Lumpia khas Semarang",
@@ -418,7 +427,7 @@ object IndonesianQuizBank {
             options = listOf("Semarang", "Tegal", "Kediri", "Bandung"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-12",
             category = "Makanan",
             shortTitle = "Asal Bika Ambon",
@@ -426,7 +435,7 @@ object IndonesianQuizBank {
             options = listOf("Ambon", "Medan", "Padang", "Pekanbaru"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-13",
             category = "Makanan",
             shortTitle = "Jajanan Sunda Cireng",
@@ -434,7 +443,7 @@ object IndonesianQuizBank {
             options = listOf("Cireng", "Batagor", "Cimol", "Cilok"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-14",
             category = "Makanan",
             shortTitle = "Sambal Matah khas Bali",
@@ -442,7 +451,7 @@ object IndonesianQuizBank {
             options = listOf("Sambal Roa", "Sambal Dabu-dabu", "Sambal Ijo", "Sambal Matah"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-15",
             category = "Makanan",
             shortTitle = "Asal Soto Banjar",
@@ -450,7 +459,7 @@ object IndonesianQuizBank {
             options = listOf("Kalimantan Utara", "Kalimantan Selatan", "Kalimantan Timur", "Kalimantan Tengah"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-16",
             category = "Makanan",
             shortTitle = "Kue tradisional Klepon",
@@ -458,7 +467,7 @@ object IndonesianQuizBank {
             options = listOf("Nagasari", "Onde-onde", "Putu Ayu", "Klepon"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-17",
             category = "Makanan",
             shortTitle = "Bakpia Pathok",
@@ -466,7 +475,7 @@ object IndonesianQuizBank {
             options = listOf("Madiun", "Magelang", "Purwokerto", "Yogyakarta"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-18",
             category = "Makanan",
             shortTitle = "Asal Mie Aceh",
@@ -474,7 +483,7 @@ object IndonesianQuizBank {
             options = listOf("Riau", "Aceh", "Sumatera Selatan", "Jambi"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-19",
             category = "Makanan",
             shortTitle = "Nasi Liwet khas Solo",
@@ -482,7 +491,7 @@ object IndonesianQuizBank {
             options = listOf("Bogor", "Cirebon", "Tasikmalaya", "Solo"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "mk-20",
             category = "Makanan",
             shortTitle = "Rujak Cingur Surabaya",
@@ -490,7 +499,7 @@ object IndonesianQuizBank {
             options = listOf("Gresik", "Surabaya", "Sidoarjo", "Malang"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-01",
             category = "Sejarah",
             shortTitle = "Tanggal Proklamasi",
@@ -498,7 +507,7 @@ object IndonesianQuizBank {
             options = listOf("10 November 1945", "17 Agustus 1945", "1 Juni 1945", "18 Agustus 1945"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-02",
             category = "Sejarah",
             shortTitle = "Lokasi pembacaan Proklamasi",
@@ -506,7 +515,7 @@ object IndonesianQuizBank {
             options = listOf("Jl. Diponegoro No. 10", "Jl. Pegangsaan Timur No. 56", "Jl. Merdeka Utara No. 1", "Jl. Imam Bonjol No. 1"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-03",
             category = "Sejarah",
             shortTitle = "Pengetik naskah Proklamasi",
@@ -514,7 +523,7 @@ object IndonesianQuizBank {
             options = listOf("Sayuti Melik", "Sukarni", "Ahmad Soebardjo", "Latief Hendraningrat"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-04",
             category = "Sejarah",
             shortTitle = "Kerajaan maritim Sriwijaya",
@@ -522,7 +531,7 @@ object IndonesianQuizBank {
             options = listOf("Majapahit", "Singasari", "Sriwijaya", "Tarumanegara"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-05",
             category = "Sejarah",
             shortTitle = "Sumpah Palapa Gajah Mada",
@@ -530,7 +539,7 @@ object IndonesianQuizBank {
             options = listOf("Gajah Mada", "Hayam Wuruk", "Raden Wijaya", "Ken Arok"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-06",
             category = "Sejarah",
             shortTitle = "Peristiwa Rengasdengklok",
@@ -538,7 +547,7 @@ object IndonesianQuizBank {
             options = listOf("Bandung Lautan Api", "Palagan Ambarawa", "Puputan Margarana", "Rengasdengklok"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-07",
             category = "Sejarah",
             shortTitle = "Hari Pahlawan 10 November",
@@ -546,7 +555,7 @@ object IndonesianQuizBank {
             options = listOf("20 Mei", "10 November", "19 Desember", "5 Oktober"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-08",
             category = "Sejarah",
             shortTitle = "Pahlawan wanita Aceh",
@@ -554,7 +563,7 @@ object IndonesianQuizBank {
             options = listOf("Cut Nyak Dien", "Dewi Sartika", "Nyi Ageng Serang", "Martha Christina Tiahahu"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-09",
             category = "Sejarah",
             shortTitle = "Organisasi Budi Utomo",
@@ -562,7 +571,7 @@ object IndonesianQuizBank {
             options = listOf("Indische Partij", "Sarekat Islam", "Budi Utomo", "Perhimpunan Indonesia"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-10",
             category = "Sejarah",
             shortTitle = "Pendiri Taman Siswa",
@@ -570,7 +579,7 @@ object IndonesianQuizBank {
             options = listOf("Dr. Soetomo", "K.H. Ahmad Dahlan", "H.O.S. Tjokroaminoto", "Ki Hajar Dewantara"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-11",
             category = "Sejarah",
             shortTitle = "Lokasi Kongres Pemuda II",
@@ -578,7 +587,7 @@ object IndonesianQuizBank {
             options = listOf("Bandung", "Jakarta (Batavia)", "Yogyakarta", "Surabaya"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-12",
             category = "Sejarah",
             shortTitle = "Perlawanan Pattimura",
@@ -586,7 +595,7 @@ object IndonesianQuizBank {
             options = listOf("Sultan Hasanuddin", "Pangeran Antasari", "Tuanku Imam Bonjol", "Kapitan Pattimura"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-13",
             category = "Sejarah",
             shortTitle = "Konferensi Meja Bundar",
@@ -594,7 +603,7 @@ object IndonesianQuizBank {
             options = listOf("Konferensi Meja Bundar", "Perjanjian Roem-Royen", "Perjanjian Renville", "Perjanjian Linggarjati"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-14",
             category = "Sejarah",
             shortTitle = "Habis Gelap Terbitlah Terang",
@@ -602,7 +611,7 @@ object IndonesianQuizBank {
             options = listOf("Rasuna Said", "Fatmawati", "R.A. Kartini", "Dewi Sartika"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-15",
             category = "Sejarah",
             shortTitle = "Pemimpin Perang Jawa",
@@ -610,7 +619,7 @@ object IndonesianQuizBank {
             options = listOf("Pangeran Diponegoro", "Teuku Umar", "Untung Suropati", "Sultan Agung"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-16",
             category = "Sejarah",
             shortTitle = "Kerajaan Hindu tertua Kutai",
@@ -618,7 +627,7 @@ object IndonesianQuizBank {
             options = listOf("Kutai", "Mataram Kuno", "Pajajaran", "Kediri"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-17",
             category = "Sejarah",
             shortTitle = "Penjahit bendera pusaka",
@@ -626,7 +635,7 @@ object IndonesianQuizBank {
             options = listOf("Siti Hartinah", "Fatmawati", "Rahmawati", "Inggit Garnasih"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-18",
             category = "Sejarah",
             shortTitle = "Konferensi Asia Afrika",
@@ -634,7 +643,7 @@ object IndonesianQuizBank {
             options = listOf("Bandung", "Denpasar", "Bogor", "Jakarta"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-19",
             category = "Sejarah",
             shortTitle = "Wakil Presiden pertama RI",
@@ -642,7 +651,7 @@ object IndonesianQuizBank {
             options = listOf("Mohammad Hatta", "Adam Malik", "Sri Sultan Hamengkubuwono IX", "Sutan Sjahrir"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "sj-20",
             category = "Sejarah",
             shortTitle = "Ketua & badan BPUPKI",
@@ -650,7 +659,7 @@ object IndonesianQuizBank {
             options = listOf("BPUPKI", "PETA", "TKR", "KNIP"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-01",
             category = "Geografi & Pariwisata",
             shortTitle = "Danau terbesar Indonesia",
@@ -658,7 +667,7 @@ object IndonesianQuizBank {
             options = listOf("Danau Poso", "Danau Singkarak", "Danau Toba", "Danau Sentani"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-02",
             category = "Geografi & Pariwisata",
             shortTitle = "Gunung tertinggi Indonesia",
@@ -666,7 +675,7 @@ object IndonesianQuizBank {
             options = listOf("Gunung Kerinci", "Gunung Semeru", "Gunung Rinjani", "Puncak Jaya (Carstensz Pyramid)"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-03",
             category = "Geografi & Pariwisata",
             shortTitle = "Candi Borobudur Magelang",
@@ -674,7 +683,7 @@ object IndonesianQuizBank {
             options = listOf("Candi Mendut", "Candi Sewu", "Candi Borobudur", "Candi Muaro Jambi"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-04",
             category = "Geografi & Pariwisata",
             shortTitle = "Habitat asli Komodo",
@@ -682,7 +691,7 @@ object IndonesianQuizBank {
             options = listOf("Pulau Alor", "Pulau Rote", "Pulau Sumba", "Pulau Komodo"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-05",
             category = "Geografi & Pariwisata",
             shortTitle = "Pemisah Jawa dan Sumatera",
@@ -690,7 +699,7 @@ object IndonesianQuizBank {
             options = listOf("Selat Makassar", "Selat Malaka", "Selat Sunda", "Selat Bali"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-06",
             category = "Geografi & Pariwisata",
             shortTitle = "Wisata bahari Raja Ampat",
@@ -698,7 +707,7 @@ object IndonesianQuizBank {
             options = listOf("Raja Ampat", "Derawan", "Wakatobi", "Karimunjawa"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-07",
             category = "Geografi & Pariwisata",
             shortTitle = "Gunung Bromo Jawa Timur",
@@ -706,7 +715,7 @@ object IndonesianQuizBank {
             options = listOf("Gunung Papandayan", "Gunung Bromo", "Gunung Merapi", "Gunung Agung"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-08",
             category = "Geografi & Pariwisata",
             shortTitle = "Sungai terpanjang Indonesia",
@@ -714,7 +723,7 @@ object IndonesianQuizBank {
             options = listOf("Sungai Kapuas", "Sungai Musi", "Sungai Mahakam", "Sungai Barito"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-09",
             category = "Geografi & Pariwisata",
             shortTitle = "Habitat badak bercula satu",
@@ -722,7 +731,7 @@ object IndonesianQuizBank {
             options = listOf("Taman Nasional Kerinci Seblat", "Taman Nasional Baluran", "Taman Nasional Way Kambas", "Taman Nasional Ujung Kulon"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-10",
             category = "Geografi & Pariwisata",
             shortTitle = "Kota Khatulistiwa Pontianak",
@@ -730,7 +739,7 @@ object IndonesianQuizBank {
             options = listOf("Banjarmasin", "Samarinda", "Pontianak", "Palangka Raya"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-11",
             category = "Geografi & Pariwisata",
             shortTitle = "Pulau terluas penuh milik RI",
@@ -738,7 +747,7 @@ object IndonesianQuizBank {
             options = listOf("Pulau Sumatera", "Pulau Jawa", "Pulau Halmahera", "Pulau Sulawesi"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-12",
             category = "Geografi & Pariwisata",
             shortTitle = "Candi Hindu Prambanan",
@@ -746,7 +755,7 @@ object IndonesianQuizBank {
             options = listOf("Candi Prambanan", "Candi Dieng", "Candi Penataran", "Candi Gedong Songo"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-13",
             category = "Geografi & Pariwisata",
             shortTitle = "Pemisah Jawa dan Bali",
@@ -754,7 +763,7 @@ object IndonesianQuizBank {
             options = listOf("Selat Madura", "Selat Lombok", "Selat Alas", "Selat Bali"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-14",
             category = "Geografi & Pariwisata",
             shortTitle = "Blue Fire Kawah Ijen",
@@ -762,7 +771,7 @@ object IndonesianQuizBank {
             options = listOf("Kawah Ratu", "Kawah Putih", "Kawah Ijen", "Kawah Sikidang"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-15",
             category = "Geografi & Pariwisata",
             shortTitle = "Lokasi Taman Nasional Bunaken",
@@ -770,7 +779,7 @@ object IndonesianQuizBank {
             options = listOf("Sulawesi Tenggara", "Nusa Tenggara Timur", "Maluku Utara", "Sulawesi Utara"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-16",
             category = "Geografi & Pariwisata",
             shortTitle = "Danau tiga warna Kelimutu",
@@ -778,7 +787,7 @@ object IndonesianQuizBank {
             options = listOf("Danau Batur", "Danau Ranau", "Danau Kelimutu", "Danau Matano"),
             correctIndex = 2
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-17",
             category = "Geografi & Pariwisata",
             shortTitle = "Gunung tertinggi Pulau Jawa",
@@ -786,7 +795,7 @@ object IndonesianQuizBank {
             options = listOf("Gunung Semeru", "Gunung Ciremai", "Gunung Slamet", "Gunung Lawu"),
             correctIndex = 0
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-18",
             category = "Geografi & Pariwisata",
             shortTitle = "Pantai Pink Indonesia",
@@ -794,7 +803,7 @@ object IndonesianQuizBank {
             options = listOf("Pantai Parangtritis", "Taman Nasional Komodo", "Kepulauan Seribu", "Kepulauan Karimunjawa"),
             correctIndex = 1
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-19",
             category = "Geografi & Pariwisata",
             shortTitle = "Pulau lokasi Kota Makassar",
@@ -802,7 +811,7 @@ object IndonesianQuizBank {
             options = listOf("Pulau Flores", "Pulau Halmahera", "Pulau Kalimantan", "Pulau Sulawesi"),
             correctIndex = 3
         ),
-        QuizQuestion(
+        SeedQuizQuestion(
             id = "gp-20",
             category = "Geografi & Pariwisata",
             shortTitle = "Garis Wallace fauna Indonesia",
@@ -811,21 +820,4 @@ object IndonesianQuizBank {
             correctIndex = 3
         ),
     )
-
-    /**
-     * Mengambil 10 soal acak: 2 soal acak dari masing-masing 5 kategori.
-     */
-    fun pickRandomTenMixed(): List<QuizQuestion> {
-        return categories
-            .flatMap { cat -> allQuestions.filter { it.category == cat }.shuffled().take(2) }
-            .shuffled()
-    }
-
-    fun pickByCategoryOrMixed(selection: String): List<QuizQuestion> {
-        return if (selection == "Campuran (Semua)") {
-            pickRandomTenMixed()
-        } else {
-            allQuestions.filter { it.category == selection }.shuffled().take(10)
-        }
-    }
 }

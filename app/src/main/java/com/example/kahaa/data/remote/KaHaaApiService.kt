@@ -7,6 +7,7 @@ import com.example.kahaa.data.remote.dto.CreateQuestionBankRequestDto
 import com.example.kahaa.data.remote.dto.CreateQuestionRequestDto
 import com.example.kahaa.data.remote.dto.EventDetailResponseDto
 import com.example.kahaa.data.remote.dto.EventDto
+import com.example.kahaa.data.remote.dto.EventStartDataDto
 import com.example.kahaa.data.remote.dto.EventSubmitResponseDto
 import com.example.kahaa.data.remote.dto.HomeSummaryDto
 import com.example.kahaa.data.remote.dto.ImportJsonRequestDto
@@ -62,7 +63,7 @@ interface KaHaaApiService {
     suspend fun startEventQuiz(
         @Path("eventId") eventId: String,
         @Query("player_name") playerName: String
-    ): List<QuestionDto>
+    ): EventStartDataDto
 
     @POST("api/events/{eventId}/submit")
     suspend fun submitEventQuiz(

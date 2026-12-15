@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.sp
 import com.example.kahaa.core.util.DateTimeHelper
 import com.example.kahaa.domain.model.QuizEvent
 import com.example.kahaa.ui.components.AvatarCircle
-import com.example.kahaa.ui.components.DomainEventStatusPill
+import com.example.kahaa.ui.components.EventStatusPill
 import com.example.kahaa.ui.components.NeoButton
 import com.example.kahaa.ui.components.NeoCard
 import com.example.kahaa.ui.components.NeoEmptyCard
@@ -306,7 +306,7 @@ fun HomeScreen(
                                 )
                             }
                             Spacer(modifier = Modifier.width(8.dp))
-                            DomainEventStatusPill(status = event.status)
+                            EventStatusPill(status = event.status)
                         }
                     }
                 }

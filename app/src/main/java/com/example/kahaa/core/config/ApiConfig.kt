@@ -12,7 +12,7 @@ object ApiConfig {
     val useRemoteApi: Boolean = BuildConfig.KAHAA_USE_REMOTE_API
 
     private fun normalizeBaseUrl(raw: String): String {
-        val trimmed = raw.trim().ifEmpty { "https://api.kahaa.example.com/" }
+        val trimmed = raw.trim().ifEmpty { "https://api.2derajat.com/" }
         return if (trimmed.endsWith("/")) trimmed else "$trimmed/"
     }
 }

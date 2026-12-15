@@ -17,11 +17,16 @@ object DateTimeHelper {
     private val isoFormats = listOf(
         "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",
         "yyyy-MM-dd'T'HH:mm:ss'Z'",
+        "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
         "yyyy-MM-dd'T'HH:mm:ssXXX",
+        "yyyy-MM-dd'T'HH:mm:ss.SSS",
+        "yyyy-MM-dd'T'HH:mm:ss",
         "yyyy-MM-dd'T'HH:mm",
         "yyyy-MM-dd HH:mm:ss",
         "yyyy-MM-dd HH:mm"
     )
+
+    private val fractionalSecondsRegex = Regex("\\.(\\d{3})\\d*")
 
     fun nowIso(): String {
         val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US).apply {
@@ -40,13 +45,14 @@ object DateTimeHelper {
     fun parseToMillis(raw: String): Long? {
         val trimmed = raw.trim()
         if (trimmed.isEmpty()) return null
+        val normalized = trimmed.replace(fractionalSecondsRegex, ".$1")
         for (pattern in isoFormats) {
             try {
                 val sdf = SimpleDateFormat(pattern, Locale.US).apply {
                     isLenient = false
                     timeZone = if (pattern.endsWith("'Z'")) utcZone else localZone
                 }
-                val parsed = sdf.parse(trimmed)
+                val parsed = sdf.parse(normalized)
                 if (parsed != null) return parsed.time
             } catch (_: Exception) {
                 // Coba pola berikutnya

@@ -1,4 +1,4 @@
-﻿{
+{
     "bankId":  "bank-indonesia-01",
     "bankName":  "Bank Soal Indonesia",
     "description":  "Bank soal kuis seputar Indonesia berisi 5 kategori, masing-masing 20 pertanyaan (total 100 pertanyaan).",
@@ -17,1403 +17,1103 @@
     "questions":  [
                       {
                           "id":  "pu-01",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Semboyan negara Indonesia",
                           "question":  "Apa semboyan resmi negara Republik Indonesia yang tertulis pada lambang Garuda Pancasila?",
-                          "options":  [
-                                          "Bhinneka Tunggal Ika",
-                                          "Merdeka atau Mati",
-                                          "Tut Wuri Handayani",
-                                          "Pancasila Sakti"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Bhinneka Tunggal Ika"
+                          "option_a":  "Bhinneka Tunggal Ika",
+                          "option_b":  "Merdeka atau Mati",
+                          "option_c":  "Tut Wuri Handayani",
+                          "option_d":  "Pancasila Sakti",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "pu-02",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Jumlah bulu sayap Garuda",
                           "question":  "Berapa jumlah helai bulu pada masing-masing sayap burung Garuda Pancasila?",
-                          "options":  [
-                                          "17",
-                                          "45",
-                                          "8",
-                                          "19"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "17"
+                          "option_a":  "17",
+                          "option_b":  "45",
+                          "option_c":  "8",
+                          "option_d":  "19",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "pu-03",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Lagu kebangsaan Indonesia",
                           "question":  "Apa judul lagu kebangsaan Republik Indonesia?",
-                          "options":  [
-                                          "Garuda Pancasila",
-                                          "Tanah Airku",
-                                          "Indonesia Pusaka",
-                                          "Indonesia Raya"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Indonesia Raya"
+                          "option_a":  "Garuda Pancasila",
+                          "option_b":  "Tanah Airku",
+                          "option_c":  "Indonesia Pusaka",
+                          "option_d":  "Indonesia Raya",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "pu-04",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Mata uang resmi Indonesia",
                           "question":  "Apa nama mata uang resmi yang berlaku di Indonesia?",
-                          "options":  [
-                                          "Rupiah",
-                                          "Baht",
-                                          "Ringgit",
-                                          "Peso"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Rupiah"
+                          "option_a":  "Rupiah",
+                          "option_b":  "Baht",
+                          "option_c":  "Ringgit",
+                          "option_d":  "Peso",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "pu-05",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Dasar negara Indonesia",
                           "question":  "Apa nama dasar negara Republik Indonesia?",
-                          "options":  [
-                                          "Pancasila",
-                                          "Sumpah Pemuda",
-                                          "UUD 1945",
-                                          "Ketuhanan"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Pancasila"
+                          "option_a":  "Pancasila",
+                          "option_b":  "Sumpah Pemuda",
+                          "option_c":  "UUD 1945",
+                          "option_d":  "Ketuhanan",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "pu-06",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Hari Pendidikan Nasional",
                           "question":  "Setiap tanggal berapakah Hari Pendidikan Nasional (Hardiknas) diperingati di Indonesia?",
-                          "options":  [
-                                          "1 Juni",
-                                          "2 Mei",
-                                          "17 Agustus",
-                                          "20 Mei"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "2 Mei"
+                          "option_a":  "1 Juni",
+                          "option_b":  "2 Mei",
+                          "option_c":  "17 Agustus",
+                          "option_d":  "20 Mei",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "pu-07",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Warna bendera Indonesia",
                           "question":  "Apa warna bendera negara Republik Indonesia?",
-                          "options":  [
-                                          "Merah dan Putih",
-                                          "Merah dan Biru",
-                                          "Merah dan Kuning",
-                                          "Putih dan Hijau"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Merah dan Putih"
+                          "option_a":  "Merah dan Putih",
+                          "option_b":  "Merah dan Biru",
+                          "option_c":  "Merah dan Kuning",
+                          "option_d":  "Putih dan Hijau",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "pu-08",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Presiden pertama Indonesia",
                           "question":  "Siapakah Presiden pertama Republik Indonesia?",
-                          "options":  [
-                                          "Soeharto",
-                                          "Ir. Soekarno",
-                                          "B.J. Habibie",
-                                          "Mohammad Hatta"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Ir. Soekarno"
+                          "option_a":  "Soeharto",
+                          "option_b":  "Ir. Soekarno",
+                          "option_c":  "B.J. Habibie",
+                          "option_d":  "Mohammad Hatta",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "pu-09",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Lembaga legislatif DPR",
                           "question":  "Lembaga negara di Indonesia yang memiliki wewenang membentuk undang-undang bersama Presiden adalah?",
-                          "options":  [
-                                          "MK",
-                                          "BPK",
-                                          "DPR",
-                                          "KPK"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "DPR"
+                          "option_a":  "MK",
+                          "option_b":  "BPK",
+                          "option_c":  "DPR",
+                          "option_d":  "KPK",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "pu-10",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Bandara utama Jakarta",
                           "question":  "Apa nama bandar udara internasional utama yang melayani wilayah Jakarta di Tangerang?",
-                          "options":  [
-                                          "Kualanamu",
-                                          "Juanda",
-                                          "Ngurah Rai",
-                                          "Soekarno-Hatta"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Soekarno-Hatta"
+                          "option_a":  "Kualanamu",
+                          "option_b":  "Juanda",
+                          "option_c":  "Ngurah Rai",
+                          "option_d":  "Soekarno-Hatta",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "pu-11",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Organisasi Asia Tenggara",
                           "question":  "Apa nama organisasi kawasan Asia Tenggara di mana Indonesia menjadi salah satu negara pendirinya?",
-                          "options":  [
-                                          "NATO",
-                                          "APEC",
-                                          "ASEAN",
-                                          "OPEC"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "ASEAN"
+                          "option_a":  "NATO",
+                          "option_b":  "APEC",
+                          "option_c":  "ASEAN",
+                          "option_d":  "OPEC",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "pu-12",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Jumlah provinsi Indonesia",
                           "question":  "Berapa jumlah provinsi di Indonesia setelah pemekaran wilayah Papua pada tahun 2022?",
-                          "options":  [
-                                          "38 provinsi",
-                                          "36 provinsi",
-                                          "40 provinsi",
-                                          "34 provinsi"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "38 provinsi"
+                          "option_a":  "38 provinsi",
+                          "option_b":  "36 provinsi",
+                          "option_c":  "40 provinsi",
+                          "option_d":  "34 provinsi",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "pu-13",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Satelit pertama Indonesia",
                           "question":  "Apa nama satelit komunikasi pertama milik Indonesia yang diluncurkan pada tahun 1976?",
-                          "options":  [
-                                          "Telkom-1",
-                                          "Palapa A1",
-                                          "Garuda-1",
-                                          "Nusantara-1"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Palapa A1"
+                          "option_a":  "Telkom-1",
+                          "option_b":  "Palapa A1",
+                          "option_c":  "Garuda-1",
+                          "option_d":  "Nusantara-1",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "pu-14",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Hari Kesaktian Pancasila",
                           "question":  "Pada tanggal berapakah Hari Kesaktian Pancasila diperingati di Indonesia?",
-                          "options":  [
-                                          "17 Agustus",
-                                          "1 Juni",
-                                          "1 Oktober",
-                                          "10 November"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "1 Oktober"
+                          "option_a":  "17 Agustus",
+                          "option_b":  "1 Juni",
+                          "option_c":  "1 Oktober",
+                          "option_d":  "10 November",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "pu-15",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Bahasa resmi Indonesia",
                           "question":  "Apa bahasa resmi dan bahasa persatuan negara Republik Indonesia?",
-                          "options":  [
-                                          "Bahasa Indonesia",
-                                          "Bahasa Sunda",
-                                          "Bahasa Melayu",
-                                          "Bahasa Jawa"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Bahasa Indonesia"
+                          "option_a":  "Bahasa Indonesia",
+                          "option_b":  "Bahasa Sunda",
+                          "option_c":  "Bahasa Melayu",
+                          "option_d":  "Bahasa Jawa",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "pu-16",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Pelabuhan penyeberangan ke Bali",
                           "question":  "Apa nama pelabuhan penyeberangan di Banyuwangi (ujung timur Jawa) menuju Pulau Bali?",
-                          "options":  [
-                                          "Ketapang",
-                                          "Merak",
-                                          "Bakauheni",
-                                          "Tanjung Perak"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Ketapang"
+                          "option_a":  "Ketapang",
+                          "option_b":  "Merak",
+                          "option_c":  "Bakauheni",
+                          "option_d":  "Tanjung Perak",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "pu-17",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Pencipta lagu Indonesia Raya",
                           "question":  "Siapakah tokoh pencipta lagu kebangsaan Indonesia Raya?",
-                          "options":  [
-                                          "W.R. Supratman",
-                                          "Kusbini",
-                                          "Ibu Sud",
-                                          "Ismail Marzuki"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "W.R. Supratman"
+                          "option_a":  "W.R. Supratman",
+                          "option_b":  "Kusbini",
+                          "option_c":  "Ibu Sud",
+                          "option_d":  "Ismail Marzuki",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "pu-18",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Hari Sumpah Pemuda",
                           "question":  "Setiap tanggal berapakah Hari Sumpah Pemuda diperingati di Indonesia?",
-                          "options":  [
-                                          "20 Mei",
-                                          "22 Desember",
-                                          "28 Oktober",
-                                          "1 Juni"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "28 Oktober"
+                          "option_a":  "20 Mei",
+                          "option_b":  "22 Desember",
+                          "option_c":  "28 Oktober",
+                          "option_d":  "1 Juni",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "pu-19",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Kepanjangan NKRI",
                           "question":  "Apa kepanjangan dari singkatan NKRI?",
-                          "options":  [
-                                          "Negara Kesatuan Rakyat Indonesia",
-                                          "Negara Kedaulatan Rakyat Indonesia",
-                                          "Negara Kesatuan Republik Indonesia",
-                                          "Nasionalisme Kebangsaan Rakyat Indonesia"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Negara Kesatuan Republik Indonesia"
+                          "option_a":  "Negara Kesatuan Rakyat Indonesia",
+                          "option_b":  "Negara Kedaulatan Rakyat Indonesia",
+                          "option_c":  "Negara Kesatuan Republik Indonesia",
+                          "option_d":  "Nasionalisme Kebangsaan Rakyat Indonesia",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "pu-20",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Pengetahuan Umum",
-                          "shortTitle":  "Lokasi Gedung Sate",
                           "question":  "Di kota manakah ikon bangunan bersejarah Gedung Sate berada?",
-                          "options":  [
-                                          "Semarang",
-                                          "Medan",
-                                          "Bandung",
-                                          "Surabaya"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Bandung"
+                          "option_a":  "Semarang",
+                          "option_b":  "Medan",
+                          "option_c":  "Bandung",
+                          "option_d":  "Surabaya",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "bd-01",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Asal Tari Saman",
                           "question":  "Dari provinsi manakah tarian tradisional Tari Saman berasal?",
-                          "options":  [
-                                          "Aceh",
-                                          "Riau",
-                                          "Sumatera Barat",
-                                          "Sumatera Utara"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Aceh"
+                          "option_a":  "Aceh",
+                          "option_b":  "Riau",
+                          "option_c":  "Sumatera Barat",
+                          "option_d":  "Sumatera Utara",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "bd-02",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Alat musik Angklung",
                           "question":  "Alat musik tradisional dari bambu khas Jawa Barat yang dimainkan dengan cara digoyangkan adalah?",
-                          "options":  [
-                                          "Sasando",
-                                          "Kolintang",
-                                          "Gamelan",
-                                          "Angklung"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Angklung"
+                          "option_a":  "Sasando",
+                          "option_b":  "Kolintang",
+                          "option_c":  "Gamelan",
+                          "option_d":  "Angklung",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "bd-03",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Kain tradisional Batik",
                           "question":  "Kain tradisional khas Indonesia yang dibuat dengan teknik menggambar menggunakan malam (lilin) dan canting adalah?",
-                          "options":  [
-                                          "Batik",
-                                          "Lurik",
-                                          "Ulos",
-                                          "Songket"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Batik"
+                          "option_a":  "Batik",
+                          "option_b":  "Lurik",
+                          "option_c":  "Ulos",
+                          "option_d":  "Songket",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "bd-04",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Rumah adat Minangkabau",
                           "question":  "Apa nama rumah adat masyarakat Minangkabau di Sumatera Barat yang atapnya menyerupai tanduk kerbau?",
-                          "options":  [
-                                          "Joglo",
-                                          "Tongkonan",
-                                          "Rumah Gadang",
-                                          "Honai"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Rumah Gadang"
+                          "option_a":  "Joglo",
+                          "option_b":  "Tongkonan",
+                          "option_c":  "Rumah Gadang",
+                          "option_d":  "Honai",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "bd-05",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Asal kesenian Reog",
                           "question":  "Dari kabupaten manakah kesenian tradisional Reog berasal?",
-                          "options":  [
-                                          "Solo",
-                                          "Cirebon",
-                                          "Banyuwangi",
-                                          "Ponorogo"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Ponorogo"
+                          "option_a":  "Solo",
+                          "option_b":  "Cirebon",
+                          "option_c":  "Banyuwangi",
+                          "option_d":  "Ponorogo",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "bd-06",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Alat musik Sasando",
                           "question":  "Apa nama alat musik petik tradisional khas masyarakat Rote di Nusa Tenggara Timur?",
-                          "options":  [
-                                          "Sasando",
-                                          "Kecapi",
-                                          "Sape",
-                                          "Tifa"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Sasando"
+                          "option_a":  "Sasando",
+                          "option_b":  "Kecapi",
+                          "option_c":  "Sape",
+                          "option_d":  "Tifa",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "bd-07",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Upacara Ngaben Bali",
                           "question":  "Upacara pembakaran jenazah umat Hindu di Bali disebut?",
-                          "options":  [
-                                          "Kasada",
-                                          "Ngaben",
-                                          "Sekaten",
-                                          "Rambu Solo"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Ngaben"
+                          "option_a":  "Kasada",
+                          "option_b":  "Ngaben",
+                          "option_c":  "Sekaten",
+                          "option_d":  "Rambu Solo",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "bd-08",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Asal Tari Kecak",
                           "question":  "Tari Kecak yang terkenal dengan seruan \u0027cak-cak-cak\u0027 secara serempak berasal dari provinsi mana?",
-                          "options":  [
-                                          "Nusa Tenggara Barat",
-                                          "Jawa Timur",
-                                          "Bali",
-                                          "Lampung"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Bali"
+                          "option_a":  "Nusa Tenggara Barat",
+                          "option_b":  "Jawa Timur",
+                          "option_c":  "Bali",
+                          "option_d":  "Lampung",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "bd-09",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Rumah adat Tongkonan",
                           "question":  "Apa nama rumah adat tradisional masyarakat suku Toraja di Sulawesi Selatan?",
-                          "options":  [
-                                          "Tongkonan",
-                                          "Baileo",
-                                          "Limas",
-                                          "Lamin"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Tongkonan"
+                          "option_a":  "Tongkonan",
+                          "option_b":  "Baileo",
+                          "option_c":  "Limas",
+                          "option_d":  "Lamin",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "bd-10",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Pemimpin pertunjukan wayang",
                           "question":  "Dalam pertunjukan wayang kulit tradisional, orang yang memainkan wayang sekaligus bercerita disebut?",
-                          "options":  [
-                                          "Empu",
-                                          "Niyaga",
-                                          "Dalang",
-                                          "Sinden"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Dalang"
+                          "option_a":  "Empu",
+                          "option_b":  "Niyaga",
+                          "option_c":  "Dalang",
+                          "option_d":  "Sinden",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "bd-11",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Asal Tari Pendet",
                           "question":  "Tari Pendet merupakan tarian penyambutan tradisional yang berasal dari daerah mana?",
-                          "options":  [
-                                          "Gorontalo",
-                                          "Bali",
-                                          "Banten",
-                                          "Madura"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Bali"
+                          "option_a":  "Gorontalo",
+                          "option_b":  "Bali",
+                          "option_c":  "Banten",
+                          "option_d":  "Madura",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "bd-12",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Senjata tradisional Keris",
                           "question":  "Apa nama senjata tradisional khas Jawa yang bilahnya berbentuk berkelok-kelok?",
-                          "options":  [
-                                          "Rencong",
-                                          "Keris",
-                                          "Mandau",
-                                          "Kujang"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Keris"
+                          "option_a":  "Rencong",
+                          "option_b":  "Keris",
+                          "option_c":  "Mandau",
+                          "option_d":  "Kujang",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "bd-13",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Asal alat musik Kolintang",
                           "question":  "Alat musik pukul tradisional Kolintang yang terbuat dari bilah kayu berasal dari provinsi mana?",
-                          "options":  [
-                                          "Bengkulu",
-                                          "Kalimantan Timur",
-                                          "Maluku",
-                                          "Sulawesi Utara"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Sulawesi Utara"
+                          "option_a":  "Bengkulu",
+                          "option_b":  "Kalimantan Timur",
+                          "option_c":  "Maluku",
+                          "option_d":  "Sulawesi Utara",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "bd-14",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Tradisi lompat batu Nias",
                           "question":  "Apa nama tradisi lompat batu setinggi sekitar dua meter yang dilakukan pemuda di Pulau Nias?",
-                          "options":  [
-                                          "Tabuik",
-                                          "Karapan Sapi",
-                                          "Pasola",
-                                          "Fahombo"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Fahombo"
+                          "option_a":  "Tabuik",
+                          "option_b":  "Karapan Sapi",
+                          "option_c":  "Pasola",
+                          "option_d":  "Fahombo",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "bd-15",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Asal Tari Jaipong",
                           "question":  "Tari Jaipong merupakan seni tari tradisional yang dinamis dan berasal dari provinsi mana?",
-                          "options":  [
-                                          "DKI Jakarta",
-                                          "DI Yogyakarta",
-                                          "Jawa Barat",
-                                          "Jawa Tengah"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Jawa Barat"
+                          "option_a":  "DKI Jakarta",
+                          "option_b":  "DI Yogyakarta",
+                          "option_c":  "Jawa Barat",
+                          "option_d":  "Jawa Tengah",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "bd-16",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Kain tenun Ulos",
                           "question":  "Apa nama kain tenun tradisional khas masyarakat Batak di Sumatera Utara?",
-                          "options":  [
-                                          "Ulos",
-                                          "Gringsing",
-                                          "Tapis",
-                                          "Sasirangan"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Ulos"
+                          "option_a":  "Ulos",
+                          "option_b":  "Gringsing",
+                          "option_c":  "Tapis",
+                          "option_d":  "Sasirangan",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "bd-17",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Pakaian adat Beskap",
                           "question":  "Pakaian adat pria Jawa Tengah yang umumnya dipadukan dengan kain jarik dan blangkon adalah?",
-                          "options":  [
-                                          "Payas Agung",
-                                          "Teluk Belanga",
-                                          "Beskap",
-                                          "Ulee Balang"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Beskap"
+                          "option_a":  "Payas Agung",
+                          "option_b":  "Teluk Belanga",
+                          "option_c":  "Beskap",
+                          "option_d":  "Ulee Balang",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "bd-18",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Ikon budaya Ondel-ondel",
                           "question":  "Kesenian boneka raksasa Ondel-ondel merupakan ikon budaya tradisional masyarakat mana?",
-                          "options":  [
-                                          "Sunda",
-                                          "Betawi",
-                                          "Banjar",
-                                          "Sasak"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Betawi"
+                          "option_a":  "Sunda",
+                          "option_b":  "Betawi",
+                          "option_c":  "Banjar",
+                          "option_d":  "Sasak",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "bd-19",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Alat musik tiup Suling",
                           "question":  "Apa nama alat musik tiup tradisional khas masyarakat Sunda yang terbuat dari bambu?",
-                          "options":  [
-                                          "Bonang",
-                                          "Suling",
-                                          "Rebab",
-                                          "Kendang"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Suling"
+                          "option_a":  "Bonang",
+                          "option_b":  "Suling",
+                          "option_c":  "Rebab",
+                          "option_d":  "Kendang",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "bd-20",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Budaya",
-                          "shortTitle":  "Asal Tari Piring",
                           "question":  "Tari Piring yang penarinya mengayunkan piring di kedua telapak tangan berasal dari provinsi mana?",
-                          "options":  [
-                                          "Kalimantan Barat",
-                                          "Jambi",
-                                          "Sumatera Barat",
-                                          "Bangka Belitung"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Sumatera Barat"
+                          "option_a":  "Kalimantan Barat",
+                          "option_b":  "Jambi",
+                          "option_c":  "Sumatera Barat",
+                          "option_d":  "Bangka Belitung",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "mk-01",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Rendang Minangkabau",
                           "question":  "Hidangan daging sapi berbumbu santan dan rempah khas Minangkabau yang dimasak hingga kering disebut?",
-                          "options":  [
-                                          "Empal",
-                                          "Gulai",
-                                          "Semur",
-                                          "Rendang"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Rendang"
+                          "option_a":  "Empal",
+                          "option_b":  "Gulai",
+                          "option_c":  "Semur",
+                          "option_d":  "Rendang",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "mk-02",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Asal makanan Gudeg",
                           "question":  "Dari kota manakah makanan tradisional Gudeg yang terbuat dari nangka muda berasal?",
-                          "options":  [
-                                          "Yogyakarta",
-                                          "Cirebon",
-                                          "Malang",
-                                          "Surakarta"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Yogyakarta"
+                          "option_a":  "Yogyakarta",
+                          "option_b":  "Cirebon",
+                          "option_c":  "Malang",
+                          "option_d":  "Surakarta",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "mk-03",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Pempek khas Palembang",
                           "question":  "Makanan khas Palembang berbahan olahan ikan dan sagu yang disajikan bersama kuah cuko adalah?",
-                          "options":  [
-                                          "Siomay",
-                                          "Tekwan",
-                                          "Pempek",
-                                          "Otak-otak"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Pempek"
+                          "option_a":  "Siomay",
+                          "option_b":  "Tekwan",
+                          "option_c":  "Pempek",
+                          "option_d":  "Otak-otak",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "mk-04",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Kerak Telor Betawi",
                           "question":  "Makanan khas Betawi berbahan beras ketan putih, telur bebek, dan serundeng yang dimasak di atas tungku arang adalah?",
-                          "options":  [
-                                          "Kerak Telor",
-                                          "Soto Betawi",
-                                          "Lontong Sayur",
-                                          "Ketoprak"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Kerak Telor"
+                          "option_a":  "Kerak Telor",
+                          "option_b":  "Soto Betawi",
+                          "option_c":  "Lontong Sayur",
+                          "option_d":  "Ketoprak",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "mk-05",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Bumbu hitam Rawon",
                           "question":  "Bumbu apakah yang memberikan warna hitam pekat khas pada kuah Rawon dari Jawa Timur?",
-                          "options":  [
-                                          "Kluwek",
-                                          "Asam jawa",
-                                          "Terasi",
-                                          "Kecap manis"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Kluwek"
+                          "option_a":  "Kluwek",
+                          "option_b":  "Asam jawa",
+                          "option_c":  "Terasi",
+                          "option_d":  "Kecap manis",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "mk-06",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Asal makanan Papeda",
                           "question":  "Makanan pokok tradisional Papeda yang terbuat dari tepung sagu dan bertekstur lengket berasal dari wilayah timur Indonesia, terutama?",
-                          "options":  [
-                                          "Bali",
-                                          "Papua",
-                                          "Lampung",
-                                          "Banten"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Papua"
+                          "option_a":  "Bali",
+                          "option_b":  "Papua",
+                          "option_c":  "Lampung",
+                          "option_d":  "Banten",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "mk-07",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Bahan saus Gado-gado",
                           "question":  "Gado-gado adalah hidangan sayuran rebus khas Indonesia yang disiram dengan saus berbahan dasar apa?",
-                          "options":  [
-                                          "Tauco",
-                                          "Kacang tanah",
-                                          "Petis udang",
-                                          "Santan kelapa"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Kacang tanah"
+                          "option_a":  "Tauco",
+                          "option_b":  "Kacang tanah",
+                          "option_c":  "Petis udang",
+                          "option_d":  "Santan kelapa",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "mk-08",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Asal Ayam Betutu",
                           "question":  "Dari provinsi manakah hidangan Ayam Betutu yang dimasak dengan bumbu rempah lengkap (base genep) berasal?",
-                          "options":  [
-                                          "Sulawesi Tengah",
-                                          "Bali",
-                                          "Jawa Tengah",
-                                          "Nusa Tenggara Barat"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Bali"
+                          "option_a":  "Sulawesi Tengah",
+                          "option_b":  "Bali",
+                          "option_c":  "Jawa Tengah",
+                          "option_d":  "Nusa Tenggara Barat",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "mk-09",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Asal Coto Makassar",
                           "question":  "Coto Makassar merupakan hidangan soto daging berkuah kental kacang tanah khas dari provinsi mana?",
-                          "options":  [
-                                          "Sulawesi Tenggara",
-                                          "Sulawesi Barat",
-                                          "Gorontalo",
-                                          "Sulawesi Selatan"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Sulawesi Selatan"
+                          "option_a":  "Sulawesi Tenggara",
+                          "option_b":  "Sulawesi Barat",
+                          "option_c":  "Gorontalo",
+                          "option_d":  "Sulawesi Selatan",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "mk-10",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Minuman Bir Pletok",
                           "question":  "Apa nama minuman tradisional hangat khas Betawi berwarna merah dari kayu secang dan jahe yang tidak mengandung alkohol?",
-                          "options":  [
-                                          "Bir Pletok",
-                                          "Sarabba",
-                                          "Sekoteng",
-                                          "Bajigur"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Bir Pletok"
+                          "option_a":  "Bir Pletok",
+                          "option_b":  "Sarabba",
+                          "option_c":  "Sekoteng",
+                          "option_d":  "Bajigur",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "mk-11",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Lumpia khas Semarang",
                           "question":  "Lumpia berisi rebung, telur, dan daging ayam atau udang merupakan jajanan ikonik dari kota mana?",
-                          "options":  [
-                                          "Semarang",
-                                          "Tegal",
-                                          "Kediri",
-                                          "Bandung"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Semarang"
+                          "option_a":  "Semarang",
+                          "option_b":  "Tegal",
+                          "option_c":  "Kediri",
+                          "option_d":  "Bandung",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "mk-12",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Asal Bika Ambon",
                           "question":  "Bika Ambon adalah kue tradisional bersarang berwarna kuning yang terkenal sebagai oleh-oleh khas kota mana?",
-                          "options":  [
-                                          "Ambon",
-                                          "Medan",
-                                          "Padang",
-                                          "Pekanbaru"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Medan"
+                          "option_a":  "Ambon",
+                          "option_b":  "Medan",
+                          "option_c":  "Padang",
+                          "option_d":  "Pekanbaru",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "mk-13",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Jajanan Sunda Cireng",
                           "question":  "Singkatan dari makanan ringan khas Sunda yang terbuat dari aci (tepung tapioka) yang digoreng adalah?",
-                          "options":  [
-                                          "Cireng",
-                                          "Batagor",
-                                          "Cimol",
-                                          "Cilok"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Cireng"
+                          "option_a":  "Cireng",
+                          "option_b":  "Batagor",
+                          "option_c":  "Cimol",
+                          "option_d":  "Cilok",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "mk-14",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Sambal Matah khas Bali",
                           "question":  "Apa nama sambal mentah khas Bali yang terbuat dari irisan bawang merah, cabai, serai, dan daun jeruk?",
-                          "options":  [
-                                          "Sambal Roa",
-                                          "Sambal Dabu-dabu",
-                                          "Sambal Ijo",
-                                          "Sambal Matah"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Sambal Matah"
+                          "option_a":  "Sambal Roa",
+                          "option_b":  "Sambal Dabu-dabu",
+                          "option_c":  "Sambal Ijo",
+                          "option_d":  "Sambal Matah",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "mk-15",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Asal Soto Banjar",
                           "question":  "Soto Banjar yang kaya rempah kayu manis, cengkeh, dan kapulaga berasal dari provinsi mana?",
-                          "options":  [
-                                          "Kalimantan Utara",
-                                          "Kalimantan Selatan",
-                                          "Kalimantan Timur",
-                                          "Kalimantan Tengah"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Kalimantan Selatan"
+                          "option_a":  "Kalimantan Utara",
+                          "option_b":  "Kalimantan Selatan",
+                          "option_c":  "Kalimantan Timur",
+                          "option_d":  "Kalimantan Tengah",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "mk-16",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Kue tradisional Klepon",
                           "question":  "Jajanan pasar berbentuk bulat hijau dari tepung ketan berisi gula merah cair dan dibaluri kelapa parut disebut?",
-                          "options":  [
-                                          "Nagasari",
-                                          "Onde-onde",
-                                          "Putu Ayu",
-                                          "Klepon"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Klepon"
+                          "option_a":  "Nagasari",
+                          "option_b":  "Onde-onde",
+                          "option_c":  "Putu Ayu",
+                          "option_d":  "Klepon",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "mk-17",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Bakpia Pathok",
                           "question":  "Kue Bakpia Pathok yang umumnya berisi kacang hijau merupakan oleh-oleh legendaris dari kota mana?",
-                          "options":  [
-                                          "Madiun",
-                                          "Magelang",
-                                          "Purwokerto",
-                                          "Yogyakarta"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Yogyakarta"
+                          "option_a":  "Madiun",
+                          "option_b":  "Magelang",
+                          "option_c":  "Purwokerto",
+                          "option_d":  "Yogyakarta",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "mk-18",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Asal Mie Aceh",
                           "question":  "Mie Aceh adalah hidangan mi kuning tebal berbumbu kari pedas yang berasal dari provinsi mana?",
-                          "options":  [
-                                          "Riau",
-                                          "Aceh",
-                                          "Sumatera Selatan",
-                                          "Jambi"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Aceh"
+                          "option_a":  "Riau",
+                          "option_b":  "Aceh",
+                          "option_c":  "Sumatera Selatan",
+                          "option_d":  "Jambi",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "mk-19",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Nasi Liwet khas Solo",
                           "question":  "Nasi Liwet gurih bersantan yang disajikan dengan sayur labu siam, ayam suwir, dan areh merupakan kuliner khas kota mana?",
-                          "options":  [
-                                          "Bogor",
-                                          "Cirebon",
-                                          "Tasikmalaya",
-                                          "Solo"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Solo"
+                          "option_a":  "Bogor",
+                          "option_b":  "Cirebon",
+                          "option_c":  "Tasikmalaya",
+                          "option_d":  "Solo",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "mk-20",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Makanan",
-                          "shortTitle":  "Rujak Cingur Surabaya",
                           "question":  "Rujak Cingur yang memadukan irisan mulut sapi dengan sayuran dan bumbu petis merupakan kuliner khas kota mana?",
-                          "options":  [
-                                          "Gresik",
-                                          "Surabaya",
-                                          "Sidoarjo",
-                                          "Malang"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Surabaya"
+                          "option_a":  "Gresik",
+                          "option_b":  "Surabaya",
+                          "option_c":  "Sidoarjo",
+                          "option_d":  "Malang",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "sj-01",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Tanggal Proklamasi",
                           "question":  "Pada tanggal berapakah Proklamasi Kemerdekaan Indonesia dibacakan?",
-                          "options":  [
-                                          "10 November 1945",
-                                          "17 Agustus 1945",
-                                          "1 Juni 1945",
-                                          "18 Agustus 1945"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "17 Agustus 1945"
+                          "option_a":  "10 November 1945",
+                          "option_b":  "17 Agustus 1945",
+                          "option_c":  "1 Juni 1945",
+                          "option_d":  "18 Agustus 1945",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "sj-02",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Lokasi pembacaan Proklamasi",
                           "question":  "Di jalan manakah teks Proklamasi Kemerdekaan Indonesia dibacakan oleh Ir. Soekarno?",
-                          "options":  [
-                                          "Jl. Diponegoro No. 10",
-                                          "Jl. Pegangsaan Timur No. 56",
-                                          "Jl. Merdeka Utara No. 1",
-                                          "Jl. Imam Bonjol No. 1"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Jl. Pegangsaan Timur No. 56"
+                          "option_a":  "Jl. Diponegoro No. 10",
+                          "option_b":  "Jl. Pegangsaan Timur No. 56",
+                          "option_c":  "Jl. Merdeka Utara No. 1",
+                          "option_d":  "Jl. Imam Bonjol No. 1",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "sj-03",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Pengetik naskah Proklamasi",
                           "question":  "Siapakah tokoh yang mengetik naskah Proklamasi Kemerdekaan Indonesia?",
-                          "options":  [
-                                          "Sayuti Melik",
-                                          "Sukarni",
-                                          "Ahmad Soebardjo",
-                                          "Latief Hendraningrat"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Sayuti Melik"
+                          "option_a":  "Sayuti Melik",
+                          "option_b":  "Sukarni",
+                          "option_c":  "Ahmad Soebardjo",
+                          "option_d":  "Latief Hendraningrat",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "sj-04",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Kerajaan maritim Sriwijaya",
                           "question":  "Kerajaan maritim bercorak Buddha yang berpusat di Sumatera dan berjaya pada abad ke-7 hingga ke-11 M adalah?",
-                          "options":  [
-                                          "Majapahit",
-                                          "Singasari",
-                                          "Sriwijaya",
-                                          "Tarumanegara"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Sriwijaya"
+                          "option_a":  "Majapahit",
+                          "option_b":  "Singasari",
+                          "option_c":  "Sriwijaya",
+                          "option_d":  "Tarumanegara",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "sj-05",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Sumpah Palapa Gajah Mada",
                           "question":  "Siapakah mahapatih Kerajaan Majapahit yang terkenal mengucapkan Sumpah Palapa untuk menyatukan Nusantara?",
-                          "options":  [
-                                          "Gajah Mada",
-                                          "Hayam Wuruk",
-                                          "Raden Wijaya",
-                                          "Ken Arok"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Gajah Mada"
+                          "option_a":  "Gajah Mada",
+                          "option_b":  "Hayam Wuruk",
+                          "option_c":  "Raden Wijaya",
+                          "option_d":  "Ken Arok",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "sj-06",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Peristiwa Rengasdengklok",
                           "question":  "Peristiwa pengamanan Soekarno dan Hatta oleh golongan muda menjelang proklamasi dikenal sebagai peristiwa apa?",
-                          "options":  [
-                                          "Bandung Lautan Api",
-                                          "Palagan Ambarawa",
-                                          "Puputan Margarana",
-                                          "Rengasdengklok"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Rengasdengklok"
+                          "option_a":  "Bandung Lautan Api",
+                          "option_b":  "Palagan Ambarawa",
+                          "option_c":  "Puputan Margarana",
+                          "option_d":  "Rengasdengklok",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "sj-07",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Hari Pahlawan 10 November",
                           "question":  "Setiap tanggal berapakah Hari Pahlawan diperingati untuk mengenang Pertempuran Surabaya tahun 1945?",
-                          "options":  [
-                                          "20 Mei",
-                                          "10 November",
-                                          "19 Desember",
-                                          "5 Oktober"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "10 November"
+                          "option_a":  "20 Mei",
+                          "option_b":  "10 November",
+                          "option_c":  "19 Desember",
+                          "option_d":  "5 Oktober",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "sj-08",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Pahlawan wanita Aceh",
                           "question":  "Siapakah pahlawan nasional wanita dari Aceh yang gigih memimpin perang gerilya melawan Belanda?",
-                          "options":  [
-                                          "Cut Nyak Dien",
-                                          "Dewi Sartika",
-                                          "Nyi Ageng Serang",
-                                          "Martha Christina Tiahahu"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Cut Nyak Dien"
+                          "option_a":  "Cut Nyak Dien",
+                          "option_b":  "Dewi Sartika",
+                          "option_c":  "Nyi Ageng Serang",
+                          "option_d":  "Martha Christina Tiahahu",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "sj-09",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Organisasi Budi Utomo",
                           "question":  "Organisasi pergerakan nasional modern pertama di Indonesia yang berdiri pada 20 Mei 1908 adalah?",
-                          "options":  [
-                                          "Indische Partij",
-                                          "Sarekat Islam",
-                                          "Budi Utomo",
-                                          "Perhimpunan Indonesia"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Budi Utomo"
+                          "option_a":  "Indische Partij",
+                          "option_b":  "Sarekat Islam",
+                          "option_c":  "Budi Utomo",
+                          "option_d":  "Perhimpunan Indonesia",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "sj-10",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Pendiri Taman Siswa",
                           "question":  "Siapakah tokoh Bapak Pendidikan Nasional Indonesia yang mendirikan Perguruan Taman Siswa?",
-                          "options":  [
-                                          "Dr. Soetomo",
-                                          "K.H. Ahmad Dahlan",
-                                          "H.O.S. Tjokroaminoto",
-                                          "Ki Hajar Dewantara"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Ki Hajar Dewantara"
+                          "option_a":  "Dr. Soetomo",
+                          "option_b":  "K.H. Ahmad Dahlan",
+                          "option_c":  "H.O.S. Tjokroaminoto",
+                          "option_d":  "Ki Hajar Dewantara",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "sj-11",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Lokasi Kongres Pemuda II",
                           "question":  "Di kota manakah Kongres Pemuda II yang melahirkan ikrar Sumpah Pemuda pada 1928 diselenggarakan?",
-                          "options":  [
-                                          "Bandung",
-                                          "Jakarta (Batavia)",
-                                          "Yogyakarta",
-                                          "Surabaya"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Jakarta (Batavia)"
+                          "option_a":  "Bandung",
+                          "option_b":  "Jakarta (Batavia)",
+                          "option_c":  "Yogyakarta",
+                          "option_d":  "Surabaya",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "sj-12",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Perlawanan Pattimura",
                           "question":  "Siapakah pahlawan nasional asal Maluku yang memimpin perlawanan terhadap Belanda di Saparua tahun 1817?",
-                          "options":  [
-                                          "Sultan Hasanuddin",
-                                          "Pangeran Antasari",
-                                          "Tuanku Imam Bonjol",
-                                          "Kapitan Pattimura"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Kapitan Pattimura"
+                          "option_a":  "Sultan Hasanuddin",
+                          "option_b":  "Pangeran Antasari",
+                          "option_c":  "Tuanku Imam Bonjol",
+                          "option_d":  "Kapitan Pattimura",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "sj-13",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Konferensi Meja Bundar",
                           "question":  "Perjanjian di Den Haag pada tahun 1949 di mana Belanda secara resmi mengakui kedaulatan Indonesia adalah?",
-                          "options":  [
-                                          "Konferensi Meja Bundar",
-                                          "Perjanjian Roem-Royen",
-                                          "Perjanjian Renville",
-                                          "Perjanjian Linggarjati"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Konferensi Meja Bundar"
+                          "option_a":  "Konferensi Meja Bundar",
+                          "option_b":  "Perjanjian Roem-Royen",
+                          "option_c":  "Perjanjian Renville",
+                          "option_d":  "Perjanjian Linggarjati",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "sj-14",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Habis Gelap Terbitlah Terang",
                           "question":  "Siapakah tokoh emansipasi wanita yang surat-suratnya dibukukan dalam \u0027Habis Gelap Terbitlah Terang\u0027?",
-                          "options":  [
-                                          "Rasuna Said",
-                                          "Fatmawati",
-                                          "R.A. Kartini",
-                                          "Dewi Sartika"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "R.A. Kartini"
+                          "option_a":  "Rasuna Said",
+                          "option_b":  "Fatmawati",
+                          "option_c":  "R.A. Kartini",
+                          "option_d":  "Dewi Sartika",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "sj-15",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Pemimpin Perang Jawa",
                           "question":  "Siapakah pemimpin perlawanan besar melawan kolonial Belanda dalam Perang Jawa tahun 1825–1830?",
-                          "options":  [
-                                          "Pangeran Diponegoro",
-                                          "Teuku Umar",
-                                          "Untung Suropati",
-                                          "Sultan Agung"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Pangeran Diponegoro"
+                          "option_a":  "Pangeran Diponegoro",
+                          "option_b":  "Teuku Umar",
+                          "option_c":  "Untung Suropati",
+                          "option_d":  "Sultan Agung",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "sj-16",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Kerajaan Hindu tertua Kutai",
                           "question":  "Apa nama kerajaan bercorak Hindu tertua di Indonesia yang terletak di Kalimantan Timur?",
-                          "options":  [
-                                          "Kutai",
-                                          "Mataram Kuno",
-                                          "Pajajaran",
-                                          "Kediri"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Kutai"
+                          "option_a":  "Kutai",
+                          "option_b":  "Mataram Kuno",
+                          "option_c":  "Pajajaran",
+                          "option_d":  "Kediri",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "sj-17",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Penjahit bendera pusaka",
                           "question":  "Siapakah tokoh yang menjahit bendera pusaka Merah Putih yang dikibarkan saat Proklamasi 1945?",
-                          "options":  [
-                                          "Siti Hartinah",
-                                          "Fatmawati",
-                                          "Rahmawati",
-                                          "Inggit Garnasih"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Fatmawati"
+                          "option_a":  "Siti Hartinah",
+                          "option_b":  "Fatmawati",
+                          "option_c":  "Rahmawati",
+                          "option_d":  "Inggit Garnasih",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "sj-18",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Konferensi Asia Afrika",
                           "question":  "Di kota manakah Konferensi Asia Afrika (KAA) tahun 1955 diselenggarakan?",
-                          "options":  [
-                                          "Bandung",
-                                          "Denpasar",
-                                          "Bogor",
-                                          "Jakarta"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Bandung"
+                          "option_a":  "Bandung",
+                          "option_b":  "Denpasar",
+                          "option_c":  "Bogor",
+                          "option_d":  "Jakarta",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "sj-19",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Wakil Presiden pertama RI",
                           "question":  "Siapakah Wakil Presiden pertama Republik Indonesia?",
-                          "options":  [
-                                          "Mohammad Hatta",
-                                          "Adam Malik",
-                                          "Sri Sultan Hamengkubuwono IX",
-                                          "Sutan Sjahrir"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Mohammad Hatta"
+                          "option_a":  "Mohammad Hatta",
+                          "option_b":  "Adam Malik",
+                          "option_c":  "Sri Sultan Hamengkubuwono IX",
+                          "option_d":  "Sutan Sjahrir",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "sj-20",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Sejarah",
-                          "shortTitle":  "Ketua \u0026 badan BPUPKI",
                           "question":  "Badan penyelidik usaha persiapan kemerdekaan yang dibentuk pada 1945 dan diketuai dr. Radjiman Wedyodiningrat adalah?",
-                          "options":  [
-                                          "BPUPKI",
-                                          "PETA",
-                                          "TKR",
-                                          "KNIP"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "BPUPKI"
+                          "option_a":  "BPUPKI",
+                          "option_b":  "PETA",
+                          "option_c":  "TKR",
+                          "option_d":  "KNIP",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "gp-01",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Danau terbesar Indonesia",
                           "question":  "Apa nama danau vulkanik terbesar di Indonesia yang terletak di Provinsi Sumatera Utara?",
-                          "options":  [
-                                          "Danau Poso",
-                                          "Danau Singkarak",
-                                          "Danau Toba",
-                                          "Danau Sentani"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Danau Toba"
+                          "option_a":  "Danau Poso",
+                          "option_b":  "Danau Singkarak",
+                          "option_c":  "Danau Toba",
+                          "option_d":  "Danau Sentani",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "gp-02",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Gunung tertinggi Indonesia",
                           "question":  "Apa nama puncak gunung tertinggi di Indonesia yang terletak di Papua?",
-                          "options":  [
-                                          "Gunung Kerinci",
-                                          "Gunung Semeru",
-                                          "Gunung Rinjani",
-                                          "Puncak Jaya (Carstensz Pyramid)"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Puncak Jaya (Carstensz Pyramid)"
+                          "option_a":  "Gunung Kerinci",
+                          "option_b":  "Gunung Semeru",
+                          "option_c":  "Gunung Rinjani",
+                          "option_d":  "Puncak Jaya (Carstensz Pyramid)",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "gp-03",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Candi Borobudur Magelang",
                           "question":  "Candi Buddha terbesar di dunia yang berada di Kabupaten Magelang, Jawa Tengah, adalah?",
-                          "options":  [
-                                          "Candi Mendut",
-                                          "Candi Sewu",
-                                          "Candi Borobudur",
-                                          "Candi Muaro Jambi"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Candi Borobudur"
+                          "option_a":  "Candi Mendut",
+                          "option_b":  "Candi Sewu",
+                          "option_c":  "Candi Borobudur",
+                          "option_d":  "Candi Muaro Jambi",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "gp-04",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Habitat asli Komodo",
                           "question":  "Di pulau manakah habitat asli satwa langka Komodo berada di Provinsi Nusa Tenggara Timur?",
-                          "options":  [
-                                          "Pulau Alor",
-                                          "Pulau Rote",
-                                          "Pulau Sumba",
-                                          "Pulau Komodo"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Pulau Komodo"
+                          "option_a":  "Pulau Alor",
+                          "option_b":  "Pulau Rote",
+                          "option_c":  "Pulau Sumba",
+                          "option_d":  "Pulau Komodo",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "gp-05",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Pemisah Jawa dan Sumatera",
                           "question":  "Apa nama selat yang memisahkan Pulau Jawa dan Pulau Sumatera?",
-                          "options":  [
-                                          "Selat Makassar",
-                                          "Selat Malaka",
-                                          "Selat Sunda",
-                                          "Selat Bali"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Selat Sunda"
+                          "option_a":  "Selat Makassar",
+                          "option_b":  "Selat Malaka",
+                          "option_c":  "Selat Sunda",
+                          "option_d":  "Selat Bali",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "gp-06",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Wisata bahari Raja Ampat",
                           "question":  "Kepulauan wisata bahari kelas dunia dengan gugusan karst Piaynemo dan Wayag di Papua Barat Daya adalah?",
-                          "options":  [
-                                          "Raja Ampat",
-                                          "Derawan",
-                                          "Wakatobi",
-                                          "Karimunjawa"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Raja Ampat"
+                          "option_a":  "Raja Ampat",
+                          "option_b":  "Derawan",
+                          "option_c":  "Wakatobi",
+                          "option_d":  "Karimunjawa",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "gp-07",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Gunung Bromo Jawa Timur",
                           "question":  "Gunung berapi di Jawa Timur yang terkenal dengan lautan pasir dan panorama matahari terbitnya adalah?",
-                          "options":  [
-                                          "Gunung Papandayan",
-                                          "Gunung Bromo",
-                                          "Gunung Merapi",
-                                          "Gunung Agung"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Gunung Bromo"
+                          "option_a":  "Gunung Papandayan",
+                          "option_b":  "Gunung Bromo",
+                          "option_c":  "Gunung Merapi",
+                          "option_d":  "Gunung Agung",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "gp-08",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Sungai terpanjang Indonesia",
                           "question":  "Apa nama sungai terpanjang di Indonesia yang mengalir di Provinsi Kalimantan Barat?",
-                          "options":  [
-                                          "Sungai Kapuas",
-                                          "Sungai Musi",
-                                          "Sungai Mahakam",
-                                          "Sungai Barito"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Sungai Kapuas"
+                          "option_a":  "Sungai Kapuas",
+                          "option_b":  "Sungai Musi",
+                          "option_c":  "Sungai Mahakam",
+                          "option_d":  "Sungai Barito",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "gp-09",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Habitat badak bercula satu",
                           "question":  "Taman nasional di Banten yang menjadi habitat alami badak jawa bercula satu adalah?",
-                          "options":  [
-                                          "Taman Nasional Kerinci Seblat",
-                                          "Taman Nasional Baluran",
-                                          "Taman Nasional Way Kambas",
-                                          "Taman Nasional Ujung Kulon"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Taman Nasional Ujung Kulon"
+                          "option_a":  "Taman Nasional Kerinci Seblat",
+                          "option_b":  "Taman Nasional Baluran",
+                          "option_c":  "Taman Nasional Way Kambas",
+                          "option_d":  "Taman Nasional Ujung Kulon",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "gp-10",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Kota Khatulistiwa Pontianak",
                           "question":  "Kota di Kalimantan Barat yang dilalui garis khatulistiwa sehingga dijuluki Kota Khatulistiwa adalah?",
-                          "options":  [
-                                          "Banjarmasin",
-                                          "Samarinda",
-                                          "Pontianak",
-                                          "Palangka Raya"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Pontianak"
+                          "option_a":  "Banjarmasin",
+                          "option_b":  "Samarinda",
+                          "option_c":  "Pontianak",
+                          "option_d":  "Palangka Raya",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "gp-11",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Pulau terluas penuh milik RI",
                           "question":  "Pulau terbesar yang seluruh wilayah daratannya berada di dalam kedaulatan Indonesia adalah?",
-                          "options":  [
-                                          "Pulau Sumatera",
-                                          "Pulau Jawa",
-                                          "Pulau Halmahera",
-                                          "Pulau Sulawesi"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Pulau Sumatera"
+                          "option_a":  "Pulau Sumatera",
+                          "option_b":  "Pulau Jawa",
+                          "option_c":  "Pulau Halmahera",
+                          "option_d":  "Pulau Sulawesi",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "gp-12",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Candi Hindu Prambanan",
                           "question":  "Kompleks candi Hindu terbesar di Indonesia yang berada di perbatasan Yogyakarta dan Klaten adalah?",
-                          "options":  [
-                                          "Candi Prambanan",
-                                          "Candi Dieng",
-                                          "Candi Penataran",
-                                          "Candi Gedong Songo"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Candi Prambanan"
+                          "option_a":  "Candi Prambanan",
+                          "option_b":  "Candi Dieng",
+                          "option_c":  "Candi Penataran",
+                          "option_d":  "Candi Gedong Songo",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "gp-13",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Pemisah Jawa dan Bali",
                           "question":  "Apa nama selat yang memisahkan Pulau Jawa dan Pulau Bali?",
-                          "options":  [
-                                          "Selat Madura",
-                                          "Selat Lombok",
-                                          "Selat Alas",
-                                          "Selat Bali"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Selat Bali"
+                          "option_a":  "Selat Madura",
+                          "option_b":  "Selat Lombok",
+                          "option_c":  "Selat Alas",
+                          "option_d":  "Selat Bali",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "gp-14",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Blue Fire Kawah Ijen",
                           "question":  "Kawah gunung berapi di Jawa Timur yang terkenal di dunia dengan fenomena api biru (blue fire) adalah?",
-                          "options":  [
-                                          "Kawah Ratu",
-                                          "Kawah Putih",
-                                          "Kawah Ijen",
-                                          "Kawah Sikidang"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Kawah Ijen"
+                          "option_a":  "Kawah Ratu",
+                          "option_b":  "Kawah Putih",
+                          "option_c":  "Kawah Ijen",
+                          "option_d":  "Kawah Sikidang",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "gp-15",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Lokasi Taman Nasional Bunaken",
                           "question":  "Di provinsi manakah kawasan wisata selam Taman Nasional Bunaken berada?",
-                          "options":  [
-                                          "Sulawesi Tenggara",
-                                          "Nusa Tenggara Timur",
-                                          "Maluku Utara",
-                                          "Sulawesi Utara"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Sulawesi Utara"
+                          "option_a":  "Sulawesi Tenggara",
+                          "option_b":  "Nusa Tenggara Timur",
+                          "option_c":  "Maluku Utara",
+                          "option_d":  "Sulawesi Utara",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "gp-16",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Danau tiga warna Kelimutu",
                           "question":  "Apa nama danau kawah tiga warna di Pulau Flores, Nusa Tenggara Timur?",
-                          "options":  [
-                                          "Danau Batur",
-                                          "Danau Ranau",
-                                          "Danau Kelimutu",
-                                          "Danau Matano"
-                                      ],
-                          "correctIndex":  2,
-                          "correctAnswer":  "Danau Kelimutu"
+                          "option_a":  "Danau Batur",
+                          "option_b":  "Danau Ranau",
+                          "option_c":  "Danau Kelimutu",
+                          "option_d":  "Danau Matano",
+                          "correct_answer":  "C"
                       },
                       {
                           "id":  "gp-17",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Gunung tertinggi Pulau Jawa",
                           "question":  "Apa nama gunung tertinggi di Pulau Jawa?",
-                          "options":  [
-                                          "Gunung Semeru",
-                                          "Gunung Ciremai",
-                                          "Gunung Slamet",
-                                          "Gunung Lawu"
-                                      ],
-                          "correctIndex":  0,
-                          "correctAnswer":  "Gunung Semeru"
+                          "option_a":  "Gunung Semeru",
+                          "option_b":  "Gunung Ciremai",
+                          "option_c":  "Gunung Slamet",
+                          "option_d":  "Gunung Lawu",
+                          "correct_answer":  "A"
                       },
                       {
                           "id":  "gp-18",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Pantai Pink Indonesia",
                           "question":  "Destinasi wisata Pink Beach (Pantai Merah Muda) yang terkenal di Indonesia berada di kawasan mana?",
-                          "options":  [
-                                          "Pantai Parangtritis",
-                                          "Taman Nasional Komodo",
-                                          "Kepulauan Seribu",
-                                          "Kepulauan Karimunjawa"
-                                      ],
-                          "correctIndex":  1,
-                          "correctAnswer":  "Taman Nasional Komodo"
+                          "option_a":  "Pantai Parangtritis",
+                          "option_b":  "Taman Nasional Komodo",
+                          "option_c":  "Kepulauan Seribu",
+                          "option_d":  "Kepulauan Karimunjawa",
+                          "correct_answer":  "B"
                       },
                       {
                           "id":  "gp-19",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Pulau lokasi Kota Makassar",
                           "question":  "Di pulau manakah Kota Makassar berada?",
-                          "options":  [
-                                          "Pulau Flores",
-                                          "Pulau Halmahera",
-                                          "Pulau Kalimantan",
-                                          "Pulau Sulawesi"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Pulau Sulawesi"
+                          "option_a":  "Pulau Flores",
+                          "option_b":  "Pulau Halmahera",
+                          "option_c":  "Pulau Kalimantan",
+                          "option_d":  "Pulau Sulawesi",
+                          "correct_answer":  "D"
                       },
                       {
                           "id":  "gp-20",
+                          "bank_id":  "bank-indonesia-01",
                           "category":  "Geografi \u0026 Pariwisata",
-                          "shortTitle":  "Garis Wallace fauna Indonesia",
                           "question":  "Garis khayal yang memisahkan fauna Indonesia bagian barat (Asiatis) dan bagian tengah (Peralihan) disebut?",
-                          "options":  [
-                                          "Garis Bujur",
-                                          "Garis Weber",
-                                          "Garis Khatulistiwa",
-                                          "Garis Wallace"
-                                      ],
-                          "correctIndex":  3,
-                          "correctAnswer":  "Garis Wallace"
+                          "option_a":  "Garis Bujur",
+                          "option_b":  "Garis Weber",
+                          "option_c":  "Garis Khatulistiwa",
+                          "option_d":  "Garis Wallace",
+                          "correct_answer":  "D"
                       }
                   ]
 }

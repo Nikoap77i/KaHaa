@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.sp
 import com.example.kahaa.core.util.DateTimeHelper
 import com.example.kahaa.domain.model.QuizEvent
 import com.example.kahaa.ui.components.ChevronDownIcon
-import com.example.kahaa.ui.components.DomainEventStatusPill
+import com.example.kahaa.ui.components.EventStatusPill
 import com.example.kahaa.ui.components.NeoButton
 import com.example.kahaa.ui.components.NeoCard
 import com.example.kahaa.ui.components.NeoEmptyCard
@@ -204,7 +204,7 @@ fun AdminEventsContent(
                                     )
                                 }
                                 Box(modifier = Modifier.weight(0.8f)) {
-                                    DomainEventStatusPill(ev.status)
+                                    EventStatusPill(ev.status)
                                 }
                                 Row(
                                     modifier = Modifier.weight(0.9f),

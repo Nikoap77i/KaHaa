@@ -39,8 +39,8 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.kahaa.model.AppScreen
-import com.example.kahaa.model.EventStatus
+import com.example.kahaa.domain.model.EventStatus
+import com.example.kahaa.ui.navigation.AppScreen
 import com.example.kahaa.ui.theme.QuizCoral
 import com.example.kahaa.ui.theme.QuizDarkInk
 import com.example.kahaa.ui.theme.QuizMint
@@ -298,16 +298,6 @@ fun EventStatusPill(status: EventStatus) {
         EventStatus.ACTIVE -> QuizMint
         EventStatus.UPCOMING -> QuizYellow
         EventStatus.FINISHED -> QuizPurpleSoftBg
-    }
-    StatusPill(text = status.label, backgroundColor = bg)
-}
-
-@Composable
-fun DomainEventStatusPill(status: com.example.kahaa.domain.model.EventStatus) {
-    val bg = when (status) {
-        com.example.kahaa.domain.model.EventStatus.ACTIVE -> QuizMint
-        com.example.kahaa.domain.model.EventStatus.UPCOMING -> QuizYellow
-        com.example.kahaa.domain.model.EventStatus.FINISHED -> QuizPurpleSoftBg
     }
     StatusPill(text = status.label, backgroundColor = bg)
 }

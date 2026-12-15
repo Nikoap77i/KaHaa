@@ -8,6 +8,7 @@ import com.example.kahaa.data.remote.dto.ApiErrorDto
 import com.example.kahaa.data.remote.dto.CreateEventRequestDto
 import com.example.kahaa.data.remote.dto.CreateQuestionBankRequestDto
 import com.example.kahaa.data.remote.dto.CreateQuestionRequestDto
+import com.example.kahaa.data.remote.dto.EventAnswerItemDto
 import com.example.kahaa.data.remote.dto.ImportJsonRequestDto
 import com.example.kahaa.data.remote.dto.SubmitEventRequestDto
 import com.example.kahaa.data.remote.dto.UpdateEventRequestDto
@@ -45,13 +46,13 @@ class RemoteKaHaaDataSource(
         safeCall { apiService.loginAdmin(AdminLoginRequestDto(email.trim(), password)).toDomain() }
 
     override suspend fun getHomeSummary(playerName: String): AppResult<HomeSummary> =
-        safeCall { apiService.getHomeSummary(playerName.trim()).toDomain() }
+        safeCall { apiService.getHomeSummary(playerName.trim()).toDomain(fallbackPlayerName = playerName.trim()) }
 
     override suspend fun getNormalQuizQuestions(limit: Int): AppResult<List<Question>> =
         safeCall { apiService.getNormalQuizQuestions(limit).map { it.toDomain() } }
 
     override suspend fun submitNormalQuizAttempt(submission: NormalQuizSubmission): AppResult<NormalQuizAttempt> =
-        safeCall { apiService.submitNormalQuizAttempt(submission.toDto()).toDomain() }
+        safeCall { apiService.submitNormalQuizAttempt(submission.toDto()).toDomain(fallbackPlayerName = submission.playerName) }
 
     override suspend fun getEvents(): AppResult<List<QuizEvent>> =
         safeCall { apiService.getEvents().map { it.toDomain() } }
@@ -60,7 +61,7 @@ class RemoteKaHaaDataSource(
         safeCall { apiService.getEventDetail(eventId, playerName.trim()).toDomain() }
 
     override suspend fun startEventQuiz(eventId: String, playerName: String): AppResult<List<Question>> =
-        safeCall { apiService.startEventQuiz(eventId, playerName.trim()).map { it.toDomain() } }
+        safeCall { apiService.startEventQuiz(eventId, playerName.trim()).questions.orEmpty().map { it.toDomain() } }
 
     override suspend fun submitEventQuiz(
         eventId: String,
@@ -68,25 +69,27 @@ class RemoteKaHaaDataSource(
         answers: Map<String, AnswerKey>,
         completionTimeSeconds: Int
     ): AppResult<EventSubmissionResult> = safeCall {
-        val rawAnswers = answers.mapValues { (_, key) -> key.name }
+        val answerItems = answers.map { (questionId, key) ->
+            EventAnswerItemDto(questionId = questionId, answer = key.name)
+        }
         apiService.submitEventQuiz(
             eventId = eventId,
             request = SubmitEventRequestDto(
                 playerName = playerName.trim(),
-                answers = rawAnswers,
+                answers = answerItems,
                 completionTimeSeconds = completionTimeSeconds
             )
-        ).toDomain()
+        ).toDomain(fallbackEventId = eventId, fallbackPlayerName = playerName.trim())
     }
 
     override suspend fun getEventLeaderboard(eventId: String): AppResult<List<LeaderboardEntry>> =
         safeCall {
             apiService.getEventLeaderboard(eventId)
-                .mapIndexed { index, dto -> dto.toDomain(fallbackRank = index + 1) }
+                .mapIndexed { index, dto -> dto.toDomain(fallbackRank = index + 1, fallbackEventId = eventId) }
         }
 
     override suspend fun getProfileStats(playerName: String): AppResult<ProfileStats> =
-        safeCall { apiService.getProfileStats(playerName.trim()).toDomain() }
+        safeCall { apiService.getProfileStats(playerName.trim()).toDomain(fallbackPlayerName = playerName.trim()) }
 
     override suspend fun getQuestionBanks(): AppResult<List<QuestionBank>> =
         safeCall { apiService.getQuestionBanks().map { it.toDomain() } }
@@ -171,7 +174,10 @@ class RemoteKaHaaDataSource(
             bankId = bankId,
             request = ImportJsonRequestDto(questions = questions.map { it.toDto() })
         )
-        JsonImportResult(bankId = response.bankId, importedCount = response.importedCount)
+        JsonImportResult(
+            bankId = response.bankId.orEmpty().ifBlank { bankId },
+            importedCount = response.importedCount ?: questions.size
+        )
     }
 
     override suspend fun createEvent(

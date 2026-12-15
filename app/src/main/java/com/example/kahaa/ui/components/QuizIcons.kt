@@ -262,52 +262,6 @@ fun SquareOutlineIcon(color: Color = QuizDarkInk, modifier: Modifier = Modifier.
 }
 
 @Composable
-fun DashboardGridIcon(color: Color, modifier: Modifier = Modifier.size(18.dp)) {
-    Canvas(modifier = modifier) {
-        val w = size.width
-        val h = size.height
-        val sw = w * 0.1f
-        val box = w * 0.3f
-        val r = CornerRadius(w * 0.08f, w * 0.08f)
-        drawRoundRect(color, Offset(w * 0.14f, h * 0.14f), Size(box, box), r, style = Stroke(sw))
-        drawRoundRect(color, Offset(w * 0.56f, h * 0.14f), Size(box, box), r, style = Stroke(sw))
-        drawRoundRect(color, Offset(w * 0.14f, h * 0.56f), Size(box, box), r, style = Stroke(sw))
-        drawRoundRect(color, Offset(w * 0.56f, h * 0.56f), Size(box, box), r, style = Stroke(sw))
-    }
-}
-
-@Composable
-fun TagIcon(color: Color, modifier: Modifier = Modifier.size(18.dp)) {
-    Canvas(modifier = modifier) {
-        val w = size.width
-        val h = size.height
-        val path = Path().apply {
-            moveTo(w * 0.2f, h * 0.2f)
-            lineTo(w * 0.52f, h * 0.2f)
-            lineTo(w * 0.84f, h * 0.52f)
-            lineTo(w * 0.52f, h * 0.84f)
-            lineTo(w * 0.2f, h * 0.52f)
-            close()
-        }
-        drawPath(path, color = color, style = Stroke(w * 0.1f, join = StrokeJoin.Round))
-        drawCircle(color, radius = w * 0.06f, center = Offset(w * 0.36f, h * 0.36f))
-    }
-}
-
-@Composable
-fun ListBulletsIcon(color: Color, modifier: Modifier = Modifier.size(18.dp)) {
-    Canvas(modifier = modifier) {
-        val w = size.width
-        val h = size.height
-        val sw = w * 0.11f
-        listOf(0.28f, 0.5f, 0.72f).forEach { y ->
-            drawCircle(color, radius = w * 0.055f, center = Offset(w * 0.2f, h * y))
-            drawLine(color, Offset(w * 0.36f, h * y), Offset(w * 0.84f, h * y), strokeWidth = sw, cap = StrokeCap.Round)
-        }
-    }
-}
-
-@Composable
 fun UploadArrowIcon(color: Color, modifier: Modifier = Modifier.size(18.dp)) {
     Canvas(modifier = modifier) {
         val w = size.width
